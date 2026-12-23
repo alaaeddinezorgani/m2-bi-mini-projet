@@ -1,0 +1,12 @@
+Source,Format,Nb lignes initial,Champs contrôlés,Remarque (les anomalies)
+MySQL Clients,SQL (MySQL),101,"id_client, email, sexe, ville","1 doublon (C0020), 1 email NULL (C0005), sexe non standard ('femme'), ville ' ALGER ' (espaces/casse)."
+MySQL Commandes,SQL (MySQL),250,"id_commande, id_client, id_magasin, date_commande, statut","1 id_client orphelin (CMD0020→C9999), 1 statut 'annulee' (CMD0040), 1 date hors T1 (CMD0030 : 2026-04-15)."
+MySQL Details_Commandes,SQL (MySQL),504,"id_ligne, id_commande, id_produit, quantite, prix_unitaire, montant_ligne","1 doublon fonctionnel (L99999=L00031), 1 produit orphelin (L00019→P999), 1 q négative (L00006 q=-2), 1 PU=0 (L00013), 1 écart calcul montant (L00026 +500 DA)."
+Produits,CSV (UTF-8 BOM),60,"id_produit, categorie, prix_vente_reference, prix_achat_reference",UTF-8 BOM. 24 produits avec prix_vente < prix_achat (marge négative à vérifier).
+Magasins,CSV (UTF-8 BOM),8,"id_magasin, nom_magasin, region","UTF-8 BOM. Aucune anomalie structurelle ou métier (8 magasins, 3 régions)."
+Mouvements_Stock,CSV (UTF-8 BOM),251,"id_mouvement, id_produit, id_magasin, date_mouvement, type_mouvement, quantite","UTF-8 BOM. 1 doublon (STK0026), 1 produit orphelin (STK0009→P999), 1 type 'sortie ' (STK0016), 1 date impossible (STK0021: 31/02/2026), 1 q=-5 (STK0003)."
+Paiements,JSON,222,"id_paiement, id_commande, date_paiement, montant, mode, statut","1 doublon (PAY_DUP), 1 double paiement aberrant (PAY_EXTRA 999 999 DA), 1 CMD orpheline (PAY0008→CMD9999), 1 montant négatif (PAY0006), 1 date antérieure (PAY0003), 1 'success ' (PAY0010), 45 statuts discordants & paiements partiels."
+Interactions_Web,JSON,401,"event_id, client_id, event_time, event_type, product_id, campaign","1 client orphelin (EV00004→C9999), 1 date invalide (EV00009: 'date_inconnue'), 1 casse 'ADD TO CART' (EV00013), 99 campagnes NULL."
+Objectifs_Commerciaux,"Excel (.xlsx, 3 feuilles)",25 obj / 3 rem / 13 com,"mois, id_magasin, objectif_DA, taux_remise, id_commercial","Objectifs : doublon (2026-01, M01), NULL (2026-01, M03), code invalide 'M-04' (M06 absent). Remises : Accessoires=120% (>100%). Commerciaux : doublon COM02, M99 orphelin (COM04)."
+Fournisseurs,XML,15,"id, nom, ville","Aucune anomalie (15 fournisseurs uniques). Complété par Livraisons.xml (105 lignes : P999 sur LIV009_04, q=-35 sur LIV002_07)."
+Logs_Transactions,TXT (séparateur ' | '),350,"timestamp, id_commande, action, statut","1 ligne dupliquée (CMD0005), 1 statut 'success ', 1 date impossible (2026-02-31), 1 commande orpheline (CMD9999)."

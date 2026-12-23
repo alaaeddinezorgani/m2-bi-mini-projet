@@ -1,0 +1,861 @@
+{
+  "integrity_checks": {
+    "orphan_ventes_date": 0,
+    "orphan_ventes_prod": 0,
+    "orphan_ventes_mag": 0,
+    "orphan_ventes_client": 0,
+    "orphan_obj_date": 0,
+    "orphan_obj_mag": 0,
+    "dup_id_ligne": 0,
+    "cancelled_in_kpi": 0,
+    "discount_gt_100": 0,
+    "neg_qty_in_ventes": 0,
+    "neg_net_in_ventes": 0,
+    "dup_obj_pk": 0
+  },
+  "kpi_primary": {
+    "ca_brut": 17352386.12,
+    "ca_net": 15265000.45,
+    "total_remises": 2087385.67,
+    "qt_totale_vendue": 503.0,
+    "nb_cmd_valides": 84.0,
+    "panier_moyen_net": 181726.2,
+    "panier_moyen_brut": 206576.03
+  },
+  "kpi_objectifs_comparable": {
+    "nb_paires_comparables": 22.0,
+    "objectif_total_comparable": 23648483.81,
+    "ca_net_comparable": 12268678.08,
+    "taux_realisation_pct": 51.88
+  },
+  "sensitivity": {
+    "cmd0020_orphan_client": [
+      {
+        "id_commande": "CMD0020",
+        "id_magasin": "M06",
+        "date_commande": "2026-03-10",
+        "statut": "Payée",
+        "nb_lignes": 2,
+        "qt": 6.0,
+        "ca_brut": 251833.25,
+        "ca_net": 251833.25
+      }
+    ],
+    "april_2026_hors_t1": [
+      {
+        "id_commande": "CMD0030",
+        "id_magasin": "M06",
+        "date_commande": "2026-04-15",
+        "statut": "Payée",
+        "nb_lignes": 2,
+        "qt": 7.0,
+        "ca_brut": 315692.04,
+        "ca_net": 252553.63
+      }
+    ],
+    "non_annulees_total": {
+      "ca_brut_non_annule": 39915349.72,
+      "ca_net_non_annule": 35194397.5,
+      "qt_non_annule": 1065.0,
+      "nb_cmd_non_annule": 172.0
+    },
+    "excl_cmd0020": {
+      "ca_net_sans_cmd0020": 15013167.2,
+      "nb_cmd_sans_cmd0020": 83.0
+    }
+  },
+  "by_status": [
+    {
+      "statut": "En attente",
+      "nb_commandes": 88,
+      "nb_lignes": 181,
+      "quantite": 562.0,
+      "ca_brut": 22562963.6,
+      "ca_net": 19929397.05
+    },
+    {
+      "statut": "Payée",
+      "nb_commandes": 84,
+      "nb_lignes": 170,
+      "quantite": 503.0,
+      "ca_brut": 17352386.12,
+      "ca_net": 15265000.45
+    },
+    {
+      "statut": "Annulée",
+      "nb_commandes": 78,
+      "nb_lignes": 150,
+      "quantite": 466.0,
+      "ca_brut": 16738249.95,
+      "ca_net": 14607596.29
+    }
+  ],
+  "by_store": [
+    {
+      "id_magasin": "M04",
+      "nom_magasin": "Constantine",
+      "region": "Est",
+      "ca_brut_total": 3376270.72,
+      "ca_net_total": 3031706.64,
+      "qt_total": 109.0,
+      "nb_cmd_total": 18,
+      "panier_moyen": 168428.15,
+      "ca_net_comparable": 3031706.64,
+      "objectif_total": 3946050.97,
+      "nb_mois_cibles": 3,
+      "taux_realisation_pct": 76.83,
+      "ca_net_non_annule": 5061168.51,
+      "rang_ca": 1,
+      "rang_taux": 3
+    },
+    {
+      "id_magasin": "M01",
+      "nom_magasin": "Alger Centre",
+      "region": "Centre",
+      "ca_brut_total": 3191878.45,
+      "ca_net_total": 2827815.6,
+      "qt_total": 75.0,
+      "nb_cmd_total": 13,
+      "panier_moyen": 217524.28,
+      "ca_net_comparable": 2827815.6,
+      "objectif_total": 3236777.04,
+      "nb_mois_cibles": 3,
+      "taux_realisation_pct": 87.37,
+      "ca_net_non_annule": 6152037.03,
+      "rang_ca": 2,
+      "rang_taux": 1
+    },
+    {
+      "id_magasin": "M06",
+      "nom_magasin": "Setif",
+      "region": "Est",
+      "ca_brut_total": 2717608.14,
+      "ca_net_total": 2418102.55,
+      "qt_total": 68.0,
+      "nb_cmd_total": 12,
+      "panier_moyen": 201508.55,
+      "ca_net_comparable": 439208.02,
+      "objectif_total": 2556365.81,
+      "nb_mois_cibles": 2,
+      "taux_realisation_pct": 17.18,
+      "ca_net_non_annule": 5102855.38,
+      "rang_ca": 3,
+      "rang_taux": 8
+    },
+    {
+      "id_magasin": "M07",
+      "nom_magasin": "Bejaia",
+      "region": "Est",
+      "ca_brut_total": 2526041.27,
+      "ca_net_total": 2166914.66,
+      "qt_total": 69.0,
+      "nb_cmd_total": 10,
+      "panier_moyen": 216691.47,
+      "ca_net_comparable": 2166914.66,
+      "objectif_total": 3800120.43,
+      "nb_mois_cibles": 3,
+      "taux_realisation_pct": 57.02,
+      "ca_net_non_annule": 4599240.49,
+      "rang_ca": 4,
+      "rang_taux": 4
+    },
+    {
+      "id_magasin": "M03",
+      "nom_magasin": "Oran",
+      "region": "Ouest",
+      "ca_brut_total": 2212409.51,
+      "ca_net_total": 1947101.07,
+      "qt_total": 65.0,
+      "nb_cmd_total": 9,
+      "panier_moyen": 216344.56,
+      "ca_net_comparable": 929673.23,
+      "objectif_total": 1159399.12,
+      "nb_mois_cibles": 2,
+      "taux_realisation_pct": 80.19,
+      "ca_net_non_annule": 3651886.05,
+      "rang_ca": 5,
+      "rang_taux": 2
+    },
+    {
+      "id_magasin": "M02",
+      "nom_magasin": "Blida",
+      "region": "Centre",
+      "ca_brut_total": 1542698.27,
+      "ca_net_total": 1308299.57,
+      "qt_total": 50.0,
+      "nb_cmd_total": 9,
+      "panier_moyen": 145366.62,
+      "ca_net_comparable": 1308299.57,
+      "objectif_total": 2802036.46,
+      "nb_mois_cibles": 3,
+      "taux_realisation_pct": 46.69,
+      "ca_net_non_annule": 4392721.61,
+      "rang_ca": 6,
+      "rang_taux": 5
+    },
+    {
+      "id_magasin": "M05",
+      "nom_magasin": "Tizi Ouzou",
+      "region": "Centre",
+      "ca_brut_total": 1021045.94,
+      "ca_net_total": 914672.13,
+      "qt_total": 32.0,
+      "nb_cmd_total": 7,
+      "panier_moyen": 130667.45,
+      "ca_net_comparable": 914672.13,
+      "objectif_total": 3429692.23,
+      "nb_mois_cibles": 3,
+      "taux_realisation_pct": 26.67,
+      "ca_net_non_annule": 3458527.1,
+      "rang_ca": 7,
+      "rang_taux": 6
+    },
+    {
+      "id_magasin": "M08",
+      "nom_magasin": "Annaba",
+      "region": "Est",
+      "ca_brut_total": 764433.82,
+      "ca_net_total": 650388.23,
+      "qt_total": 35.0,
+      "nb_cmd_total": 6,
+      "panier_moyen": 108398.04,
+      "ca_net_comparable": 650388.23,
+      "objectif_total": 2718041.75,
+      "nb_mois_cibles": 3,
+      "taux_realisation_pct": 23.93,
+      "ca_net_non_annule": 2775961.33,
+      "rang_ca": 8,
+      "rang_taux": 7
+    }
+  ],
+  "by_category": [
+    {
+      "categorie": "Accessoires",
+      "ca_brut": 5495603.15,
+      "remises": 0.0,
+      "ca_net": 5495603.15,
+      "quantite": 174.0,
+      "nb_commandes": 50,
+      "prix_moyen_net_unite": 31583.93,
+      "part_ca_pct": 36.0,
+      "part_qt_pct": 34.59
+    },
+    {
+      "categorie": "Informatique",
+      "ca_brut": 6177364.37,
+      "remises": 1235472.88,
+      "ca_net": 4941891.49,
+      "quantite": 179.0,
+      "nb_commandes": 49,
+      "prix_moyen_net_unite": 27608.33,
+      "part_ca_pct": 32.37,
+      "part_qt_pct": 35.59
+    },
+    {
+      "categorie": "Bureautique",
+      "ca_brut": 5679418.6,
+      "remises": 851912.79,
+      "ca_net": 4827505.81,
+      "quantite": 150.0,
+      "nb_commandes": 38,
+      "prix_moyen_net_unite": 32183.37,
+      "part_ca_pct": 31.62,
+      "part_qt_pct": 29.82
+    }
+  ],
+  "olap_monthly": [
+    {
+      "mois": "2026-01",
+      "nom_mois": "Janvier",
+      "trimestre": "T1 2026",
+      "ca_net": 6693504.799999999,
+      "quantite": 198.0,
+      "nb_cmd": 34,
+      "objectif_da": 5875650.39,
+      "nb_mag_cibles": 6
+    },
+    {
+      "mois": "2026-02",
+      "nom_mois": "Février",
+      "trimestre": "T1 2026",
+      "ca_net": 3343318.8899999983,
+      "quantite": 131.0,
+      "nb_cmd": 22,
+      "objectif_da": 10105896.7,
+      "nb_mag_cibles": 8
+    },
+    {
+      "mois": "2026-03",
+      "nom_mois": "Mars",
+      "trimestre": "T1 2026",
+      "ca_net": 4975623.130000001,
+      "quantite": 167.0,
+      "nb_cmd": 27,
+      "objectif_da": 7666936.72,
+      "nb_mag_cibles": 8
+    },
+    {
+      "mois": "2026-04",
+      "nom_mois": "Avril",
+      "trimestre": "T2 2026",
+      "ca_net": 252553.63,
+      "quantite": 7.0,
+      "nb_cmd": 1,
+      "objectif_da": null,
+      "nb_mag_cibles": null
+    }
+  ],
+  "olap_quarterly": [
+    {
+      "trimestre": "T1 2026",
+      "ca_net": 15012446.82,
+      "ca_brut": 17036694.08,
+      "quantite": 496.0,
+      "nb_cmd": 83
+    },
+    {
+      "trimestre": "T2 2026",
+      "ca_net": 252553.63,
+      "ca_brut": 315692.04,
+      "quantite": 7.0,
+      "nb_cmd": 1
+    }
+  ],
+  "olap_slice_m01": [
+    {
+      "mois": "2026-01",
+      "nom_mois": "Janvier",
+      "categorie": "Accessoires",
+      "ca_net": 59093.25,
+      "quantite": 1.0,
+      "nb_cmd": 1
+    },
+    {
+      "mois": "2026-01",
+      "nom_mois": "Janvier",
+      "categorie": "Bureautique",
+      "ca_net": 154713.85,
+      "quantite": 4.0,
+      "nb_cmd": 1
+    },
+    {
+      "mois": "2026-01",
+      "nom_mois": "Janvier",
+      "categorie": "Informatique",
+      "ca_net": 101606.52,
+      "quantite": 5.0,
+      "nb_cmd": 1
+    },
+    {
+      "mois": "2026-02",
+      "nom_mois": "Février",
+      "categorie": "Accessoires",
+      "ca_net": 393772.83,
+      "quantite": 8.0,
+      "nb_cmd": 3
+    },
+    {
+      "mois": "2026-02",
+      "nom_mois": "Février",
+      "categorie": "Bureautique",
+      "ca_net": 162511.17,
+      "quantite": 5.0,
+      "nb_cmd": 2
+    },
+    {
+      "mois": "2026-02",
+      "nom_mois": "Février",
+      "categorie": "Informatique",
+      "ca_net": 347729.12,
+      "quantite": 10.0,
+      "nb_cmd": 1
+    },
+    {
+      "mois": "2026-03",
+      "nom_mois": "Mars",
+      "categorie": "Accessoires",
+      "ca_net": 670674.24,
+      "quantite": 20.0,
+      "nb_cmd": 4
+    },
+    {
+      "mois": "2026-03",
+      "nom_mois": "Mars",
+      "categorie": "Bureautique",
+      "ca_net": 526056.51,
+      "quantite": 15.0,
+      "nb_cmd": 3
+    },
+    {
+      "mois": "2026-03",
+      "nom_mois": "Mars",
+      "categorie": "Informatique",
+      "ca_net": 411658.11,
+      "quantite": 7.0,
+      "nb_cmd": 3
+    }
+  ],
+  "olap_dice_info_centre": [
+    {
+      "id_magasin": "M01",
+      "nom_magasin": "Alger Centre",
+      "categorie": "Informatique",
+      "mois": "2026-01",
+      "ca_net": 101606.52,
+      "quantite": 5.0
+    },
+    {
+      "id_magasin": "M01",
+      "nom_magasin": "Alger Centre",
+      "categorie": "Informatique",
+      "mois": "2026-02",
+      "ca_net": 347729.12,
+      "quantite": 10.0
+    },
+    {
+      "id_magasin": "M01",
+      "nom_magasin": "Alger Centre",
+      "categorie": "Informatique",
+      "mois": "2026-03",
+      "ca_net": 411658.11,
+      "quantite": 7.0
+    },
+    {
+      "id_magasin": "M02",
+      "nom_magasin": "Blida",
+      "categorie": "Informatique",
+      "mois": "2026-01",
+      "ca_net": 565205.48,
+      "quantite": 10.0
+    },
+    {
+      "id_magasin": "M02",
+      "nom_magasin": "Blida",
+      "categorie": "Informatique",
+      "mois": "2026-02",
+      "ca_net": 273345.18,
+      "quantite": 15.0
+    },
+    {
+      "id_magasin": "M02",
+      "nom_magasin": "Blida",
+      "categorie": "Informatique",
+      "mois": "2026-03",
+      "ca_net": 0.0,
+      "quantite": 0.0
+    },
+    {
+      "id_magasin": "M05",
+      "nom_magasin": "Tizi Ouzou",
+      "categorie": "Informatique",
+      "mois": "2026-01",
+      "ca_net": 15394.15,
+      "quantite": 2.0
+    },
+    {
+      "id_magasin": "M05",
+      "nom_magasin": "Tizi Ouzou",
+      "categorie": "Informatique",
+      "mois": "2026-02",
+      "ca_net": 188161.79,
+      "quantite": 10.0
+    },
+    {
+      "id_magasin": "M05",
+      "nom_magasin": "Tizi Ouzou",
+      "categorie": "Informatique",
+      "mois": "2026-03",
+      "ca_net": 0.0,
+      "quantite": 0.0
+    }
+  ],
+  "olap_pivot_mag_cat": [
+    {
+      "nom_magasin": "Constantine",
+      "Accessoires": 1443457.68,
+      "Bureautique": 713974.97,
+      "Informatique": 874273.99,
+      "Total": 3031706.64
+    },
+    {
+      "nom_magasin": "Alger Centre",
+      "Accessoires": 1123540.32,
+      "Bureautique": 843281.53,
+      "Informatique": 860993.75,
+      "Total": 2827815.6
+    },
+    {
+      "nom_magasin": "Setif",
+      "Accessoires": 1095081.19,
+      "Bureautique": 424996.57,
+      "Informatique": 898024.79,
+      "Total": 2418102.55
+    },
+    {
+      "nom_magasin": "Bejaia",
+      "Accessoires": 400097.07,
+      "Bureautique": 1123058.04,
+      "Informatique": 643759.55,
+      "Total": 2166914.66
+    },
+    {
+      "nom_magasin": "Oran",
+      "Accessoires": 613365.69,
+      "Bureautique": 926505.37,
+      "Informatique": 407230.01,
+      "Total": 1947101.07
+    },
+    {
+      "nom_magasin": "Blida",
+      "Accessoires": 329436.29,
+      "Bureautique": 140312.62,
+      "Informatique": 838550.66,
+      "Total": 1308299.57
+    },
+    {
+      "nom_magasin": "Tizi Ouzou",
+      "Accessoires": 396702.21,
+      "Bureautique": 314413.98,
+      "Informatique": 203555.94,
+      "Total": 914672.13
+    },
+    {
+      "nom_magasin": "Annaba",
+      "Accessoires": 93922.7,
+      "Bureautique": 340962.73,
+      "Informatique": 215502.8,
+      "Total": 650388.23
+    }
+  ],
+  "declining_candidates": [
+    {
+      "id_magasin": "M03",
+      "nom_magasin": "Oran",
+      "categorie": "Accessoires",
+      "2026-01": 336069.07,
+      "2026-02": 167380.82,
+      "2026-03": 109915.8,
+      "var_jan_mar": -226153.27,
+      "strict_decline": true
+    },
+    {
+      "id_magasin": "M03",
+      "nom_magasin": "Oran",
+      "categorie": "Bureautique",
+      "2026-01": 360185.04,
+      "2026-02": 352540.94,
+      "2026-03": 213779.39,
+      "var_jan_mar": -146405.65,
+      "strict_decline": true
+    },
+    {
+      "id_magasin": "M06",
+      "nom_magasin": "Setif",
+      "categorie": "Informatique",
+      "2026-01": 643391.46,
+      "2026-02": 0.0,
+      "2026-03": 2079.7,
+      "var_jan_mar": -641311.76,
+      "strict_decline": false
+    },
+    {
+      "id_magasin": "M02",
+      "nom_magasin": "Blida",
+      "categorie": "Informatique",
+      "2026-01": 565205.48,
+      "2026-02": 273345.18,
+      "2026-03": 0.0,
+      "var_jan_mar": -565205.48,
+      "strict_decline": false
+    },
+    {
+      "id_magasin": "M06",
+      "nom_magasin": "Setif",
+      "categorie": "Accessoires",
+      "2026-01": 772648.19,
+      "2026-02": 0.0,
+      "2026-03": 322433.0,
+      "var_jan_mar": -450215.1899999999,
+      "strict_decline": false
+    },
+    {
+      "id_magasin": "M07",
+      "nom_magasin": "Bejaia",
+      "categorie": "Bureautique",
+      "2026-01": 764901.33,
+      "2026-02": 0.0,
+      "2026-03": 358156.71,
+      "var_jan_mar": -406744.6199999999,
+      "strict_decline": false
+    },
+    {
+      "id_magasin": "M08",
+      "nom_magasin": "Annaba",
+      "categorie": "Bureautique",
+      "2026-01": 340962.73,
+      "2026-02": 0.0,
+      "2026-03": 0.0,
+      "var_jan_mar": -340962.73,
+      "strict_decline": false
+    },
+    {
+      "id_magasin": "M03",
+      "nom_magasin": "Oran",
+      "categorie": "Informatique",
+      "2026-01": 321173.73,
+      "2026-02": 86056.28,
+      "2026-03": 0.0,
+      "var_jan_mar": -321173.73,
+      "strict_decline": false
+    },
+    {
+      "id_magasin": "M07",
+      "nom_magasin": "Bejaia",
+      "categorie": "Accessoires",
+      "2026-01": 345232.61,
+      "2026-02": 0.0,
+      "2026-03": 54864.46,
+      "var_jan_mar": -290368.15,
+      "strict_decline": false
+    },
+    {
+      "id_magasin": "M06",
+      "nom_magasin": "Setif",
+      "categorie": "Bureautique",
+      "2026-01": 310301.25,
+      "2026-02": 0.0,
+      "2026-03": 114695.32,
+      "var_jan_mar": -195605.93,
+      "strict_decline": false
+    }
+  ],
+  "payments_summary": [
+    {
+      "statut": "PENDING",
+      "nb_paiements": 81,
+      "total_montant": 13524977.78,
+      "nb_incoherences_statut": 0.0
+    },
+    {
+      "statut": "FAILED",
+      "nb_paiements": 75,
+      "total_montant": 11893868.82,
+      "nb_incoherences_statut": 24.0
+    },
+    {
+      "statut": "SUCCESS",
+      "nb_paiements": 61,
+      "total_montant": 10443465.75,
+      "nb_incoherences_statut": 20.0
+    }
+  ],
+  "payments_coherence": [
+    {
+      "statut_commande": "Annulée",
+      "statut_paiement": "FAILED",
+      "nb": 27
+    },
+    {
+      "statut_commande": "Annulée",
+      "statut_paiement": "PENDING",
+      "nb": 25
+    },
+    {
+      "statut_commande": "Annulée",
+      "statut_paiement": "SUCCESS",
+      "nb": 20
+    },
+    {
+      "statut_commande": "En attente",
+      "statut_paiement": "FAILED",
+      "nb": 24
+    },
+    {
+      "statut_commande": "En attente",
+      "statut_paiement": "PENDING",
+      "nb": 24
+    },
+    {
+      "statut_commande": "En attente",
+      "statut_paiement": "SUCCESS",
+      "nb": 25
+    },
+    {
+      "statut_commande": "Payée",
+      "statut_paiement": "FAILED",
+      "nb": 24
+    },
+    {
+      "statut_commande": "Payée",
+      "statut_paiement": "PENDING",
+      "nb": 32
+    },
+    {
+      "statut_commande": "Payée",
+      "statut_paiement": "SUCCESS",
+      "nb": 16
+    }
+  ],
+  "payments_modes": [
+    {
+      "mode": "Virement",
+      "nb": 78,
+      "montant_total": 14438567.26
+    },
+    {
+      "mode": "Espèces",
+      "nb": 72,
+      "montant_total": 11710081.25
+    },
+    {
+      "mode": "Carte",
+      "nb": 67,
+      "montant_total": 9713663.84
+    }
+  ],
+  "stock_by_store": [
+    {
+      "nom_magasin": "Setif",
+      "entrees": 103.0,
+      "sorties": 228.0,
+      "solde_net": -125.0,
+      "nb_mouvements": 24
+    },
+    {
+      "nom_magasin": "Constantine",
+      "entrees": 213.0,
+      "sorties": 329.0,
+      "solde_net": -116.0,
+      "nb_mouvements": 44
+    },
+    {
+      "nom_magasin": "Bejaia",
+      "entrees": 196.0,
+      "sorties": 310.0,
+      "solde_net": -114.0,
+      "nb_mouvements": 39
+    },
+    {
+      "nom_magasin": "Annaba",
+      "entrees": 124.0,
+      "sorties": 235.0,
+      "solde_net": -111.0,
+      "nb_mouvements": 30
+    },
+    {
+      "nom_magasin": "Tizi Ouzou",
+      "entrees": 159.0,
+      "sorties": 254.0,
+      "solde_net": -95.0,
+      "nb_mouvements": 30
+    },
+    {
+      "nom_magasin": "Oran",
+      "entrees": 203.0,
+      "sorties": 139.0,
+      "solde_net": 64.0,
+      "nb_mouvements": 27
+    },
+    {
+      "nom_magasin": "Blida",
+      "entrees": 181.0,
+      "sorties": 112.0,
+      "solde_net": 69.0,
+      "nb_mouvements": 27
+    },
+    {
+      "nom_magasin": "Alger Centre",
+      "entrees": 230.0,
+      "sorties": 92.0,
+      "solde_net": 138.0,
+      "nb_mouvements": 26
+    }
+  ],
+  "stock_by_category": [
+    {
+      "categorie": "Bureautique",
+      "entrees": 354.0,
+      "sorties": 566.0,
+      "solde_net": -212.0
+    },
+    {
+      "categorie": "Informatique",
+      "entrees": 529.0,
+      "sorties": 620.0,
+      "solde_net": -91.0
+    },
+    {
+      "categorie": "Accessoires",
+      "entrees": 526.0,
+      "sorties": 513.0,
+      "solde_net": 13.0
+    }
+  ],
+  "web_funnel": [
+    {
+      "event_type": "view_product",
+      "nb_events": 115,
+      "clients_uniques": 69
+    },
+    {
+      "event_type": "add_to_cart",
+      "nb_events": 106,
+      "clients_uniques": 65
+    },
+    {
+      "event_type": "search",
+      "nb_events": 94,
+      "clients_uniques": 59
+    },
+    {
+      "event_type": "checkout",
+      "nb_events": 84,
+      "clients_uniques": 56
+    }
+  ],
+  "web_campaigns": [
+    {
+      "campaign": "Spring",
+      "nb_events": 110
+    },
+    {
+      "campaign": "Organic",
+      "nb_events": 99
+    },
+    {
+      "campaign": "Non attribuée",
+      "nb_events": 99
+    },
+    {
+      "campaign": "Winter",
+      "nb_events": 91
+    }
+  ],
+  "livraisons_summary": {
+    "nb_livraisons": 103.0,
+    "quantite_totale": 5681.0,
+    "delai_moyen_jours": 9.53,
+    "delai_min": 2.0,
+    "delai_max": 15.0
+  },
+  "margin_alert": [
+    {
+      "categorie": "Informatique",
+      "nb_produits_perte": 87,
+      "ca_net_produits_perte": 1333094.27,
+      "marge_reelle_estimee": -2360407.13
+    },
+    {
+      "categorie": "Accessoires",
+      "nb_produits_perte": 61,
+      "ca_net_produits_perte": 1163698.59,
+      "marge_reelle_estimee": -1740608.94
+    },
+    {
+      "categorie": "Bureautique",
+      "nb_produits_perte": 66,
+      "ca_net_produits_perte": 766645.43,
+      "marge_reelle_estimee": -1495697.64
+    }
+  ]
+}

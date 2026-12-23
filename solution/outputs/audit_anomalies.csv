@@ -1,0 +1,43 @@
+Source,Colonne / anomalie,Avant,Après,Traitement appliqué,Nb cas,Gravité
+Produits / Magasins / Mouvements_Stock,Encodage UTF-8 BOM,En-tête avec préfixe EF BB BF (BOM),Lecture UTF-8 sans BOM (utf-8-sig),"Lecture avec encodage utf-8-sig pour éviter la corruption du nom de la 1re colonne (id_produit, id_magasin, id_mouvement).",3,Faible
+Produits.csv,prix_vente_reference < prix_achat_reference,"24 produits vendus à perte (ex: P005: PV 25 022,44 < PA 41 668,40)",Marqués alerte_marge_negative = True (prix conservés),Signalement métier sans altération des prix sources (nécessite validation comptable/tarifaire).,24,Élevée
+Objectifs_Commerciaux.xlsx (Remises),taux_remise > 100% (Accessoires),120% (1.2),0% appliqué (flag remise_valide = False),Une remise > 100% rendrait le CA net négatif ; rejetée et neutralisée à 0% conformément à la règle métier (Partie 3.1 & M2).,1,Critique
+MySQL Clients,id_client (doublon exact),C0020 présent 2 fois (101 lignes),C0020 unique (100 lignes),Suppression du doublon exact sur la clé primaire id_client (keep='first').,1,Élevée
+MySQL Clients,email (valeur manquante),C0005 : NULL,non_renseigne@inconnu.dz,Imputation par une valeur sentinelle explicite pour préserver le client dans la dimension.,1,Faible
+MySQL Clients,sexe (non standardisé),['C0010'] : 'femme','F',"Standardisation vers le référentiel {M, F} ('femme' → 'F').",1,Faible
+MySQL Clients,ville (espaces & casse),['C0015'] : ' ALGER ','Alger',Trim des espaces et normalisation en casse Titre (Trim + Proper).,1,Faible
+Objectifs_Commerciaux.xlsx (Commerciaux),id_commercial (doublon),COM02 présent 2 fois (13 lignes),COM02 unique (12 lignes),Suppression du doublon exact sur id_commercial.,1,Moyenne
+Objectifs_Commerciaux.xlsx (Commerciaux),id_magasin (référence orpheline),COM04 → M99,Isolé en quarantine_commerciaux,Magasin M99 inexistant dans le référentiel Magasins.csv ; mis en quarantaine.,1,Moyenne
+MySQL Commandes,statut (casse / accent),['CMD0040'] : 'annulee','Annulée',Normalisation des libellés de statut ('annulee' → 'Annulée').,1,Moyenne
+MySQL Commandes,id_client (référence orpheline),"CMD0020 → C9999 (Payée, M06, 2026-03-10)",Isolé dans quarantine_commandes_orphelines + rattaché à id_client='INCONNU',Rapprochement Left Join Commandes↔Clients (Partie 2.3). CMD0020 isolée pour audit qualité ; son montant est conservé dans l'analyse commerciale avec client='INCONNU' car la commande est Payée avec magasin/date/produits valides (impact documenté).,1,Élevée
+MySQL Commandes,date_commande (hors période cible T1),['CMD0030'] : ['2026-04-15'] (['M06']),Conservée dans fact_ventes ; exclue du calcul Taux de réalisation T1,"Commande valide de avril 2026 mais absente d'Objectifs_Mensuels (T1 2026). Conservée pour le CA global, exclue de la comparaison ventes/objectifs T1.",1,Moyenne
+MySQL Details_Commandes,Doublon fonctionnel (id_ligne synthétique),"L99999 (CMD0015, P025, q=3, mt=173886.39)",Supprimé (doublon de L00031),"Déduplication sur (id_commande, id_produit, quantite, prix_unitaire, montant_ligne).",1,Critique
+MySQL Details_Commandes,id_produit (référence orpheline),L00019 (CMD0009) → P999,Isolé dans quarantine_details_orphelins,Produit P999 inexistant dans Produits.csv (et commande CMD0009 Annulée) ; exclu de fact_ventes.,1,Élevée
+MySQL Details_Commandes,quantite <= 0,"L00006 (CMD0004, q=-2, pu=12270.12, mt=36810.36)",Isolé dans quarantine_details_orphelins,Quantité négative incohérente avec montant_ligne positif (3×PU) sur commande CMD0004 Annulée ; exclue.,1,Critique
+MySQL Details_Commandes,prix_unitaire = 0,"L00013 (CMD0007, P018): PU=0.0, q=2, mt=2599.62",PU recalculé = 1299.81 DA,"Imputation PU = montant_ligne / quantite (cohérent avec le prix de référence P018 = 1 249,52 DA, écart +4%).",1,Élevée
+MySQL Details_Commandes,montant_ligne ≠ quantite × prix_unitaire,"L00026 (CMD0012, P056): 140975.50 DA",140475.50 DA (écart +500.00 DA),Recalcul déterministe : montant_brut = quantite × prix_unitaire.,1,Moyenne
+Objectifs_Commerciaux.xlsx (Objectifs_Mensuels),"Doublon (mois, id_magasin)","(2026-01, M01, 640859.48)",Doublon supprimé,"Suppression du doublon exact sur la clé composite (mois, id_magasin).",1,Élevée
+Objectifs_Commerciaux.xlsx (Objectifs_Mensuels),id_magasin invalide,"(2026-01, 'M-04', 614253.83)",Isolé dans quarantine_objectifs_invalides,Code magasin 'M-04' invalide (M06 manquant sur 2026-01). Mis en quarantaine sans supposition non vérifiée.,1,Élevée
+Objectifs_Commerciaux.xlsx (Objectifs_Mensuels),objectif_DA manquant (NULL),"(2026-01, M03, NULL)",Isolé dans quarantine_objectifs_invalides,Objectif absent ; non imputé afin de ne pas fausser le taux de réalisation.,1,Moyenne
+Mouvements_Stock.csv,id_mouvement (doublon exact),"STK0026 (P019, M06, q=23)",Doublon supprimé,Suppression du doublon exact sur id_mouvement.,1,Élevée
+Mouvements_Stock.csv,type_mouvement (casse / espaces),STK0016 : 'sortie ','SORTIE',Trim + Uppercase ('sortie ' → 'SORTIE').,1,Faible
+Mouvements_Stock.csv,id_produit (orphelin),STK0009 → P999,quarantine_stock,Produit P999 inexistant ; isolé.,1,Élevée
+Mouvements_Stock.csv,date_mouvement (date impossible),STK0021 : '31/02/2026',quarantine_stock,Date calendaire impossible (31 février) ; isolée.,1,Critique
+Mouvements_Stock.csv,quantite <= 0,STK0003 : q=-5,quarantine_stock,Quantité négative sur SORTIE ; isolée.,1,Critique
+Paiements.json,statut (casse / espaces),PAY0010 : 'success ','SUCCESS',Trim + Uppercase ('success ' → 'SUCCESS').,1,Faible
+Paiements.json,Doublon fonctionnel,"PAY_DUP (CMD0011, 357340.37)",Supprimé (doublon de PAY0011),"Déduplication sur (id_commande, date, montant, mode, statut).",1,Élevée
+Paiements.json,Paiement double / montant aberrant,"PAY_EXTRA (CMD0001 Annulée, 999,999 DA, SUCCESS)",quarantine_paiements,Second paiement aberrant (999 999 DA) sur commande Annulée ; isolé.,1,Critique
+Paiements.json,id_commande (orphelin),PAY0008 → CMD9999,quarantine_paiements,Commande CMD9999 inexistante dans Commandes ; isolée.,1,Élevée
+Paiements.json,montant <= 0,PAY0006 (CMD0006) : -1500.0,quarantine_paiements,Montant négatif (-1 500 DA) ; isolé.,1,Critique
+Paiements.json,date_paiement < date_commande,PAY0003 (CMD0003): 2025-12-20 < 2026-02-23,quarantine_paiements,Incohérence chronologique (paiement antérieur à la commande de 65 jours) ; isolé.,1,Critique
+Paiements.json ↔ Commandes,Incohérence statut paiement / commande,44 paiements (Annulée+SUCCESS ou Payée+FAILED),Drapeau incoherence_statut = True (conservés pour audit financier),Signalement des discordances métier inter-services (financier vs commercial) sans suppression arbitraire.,44,Élevée
+Interactions_Web.json,event_type (casse / espaces),EV00013 : 'ADD TO CART','add_to_cart',Normalisation en snake_case minuscule.,1,Faible
+Interactions_Web.json,campaign (NULL),99 événements avec campaign = null,'Non attribuée',Imputation par catégorie explicite pour conserver les événements dans le funnel web.,99,Faible
+Interactions_Web.json,event_time invalide,EV00009 : 'date_inconnue',quarantine_web,Horodatage non parsable ('date_inconnue') ; isolé.,1,Moyenne
+Interactions_Web.json,client_id (orphelin),EV00004 → C9999,quarantine_web,Client C9999 inexistant dans Clients ; isolé.,1,Moyenne
+Livraisons.xml,produit (orphelin),LIV009_04 → P999,quarantine_livraisons,Produit P999 inexistant dans Produits.csv ; isolé.,1,Élevée
+Livraisons.xml,quantite <= 0,LIV002_07 : q=-35,quarantine_livraisons,Quantité livrée négative (-35) ; isolée.,1,Critique
+Logs_Transactions.txt,Ligne dupliquée,Ligne 3: 2026-03-31 01:52:00 | CMD0005 | REFUND | PENDING,Supprimée,Déduplication exacte des logs.,1,Moyenne
+Logs_Transactions.txt,statut (casse / espaces),Ligne 6: 'success ','SUCCESS',Trim + Uppercase ('success ' → 'SUCCESS').,1,Faible
+Logs_Transactions.txt,date_heure impossible,Ligne 9: 2026-02-31 10:15:00 (CMD0010),quarantine_logs,Date impossible (2026-02-31) ; isolée.,1,Critique
+Logs_Transactions.txt,id_commande (orphelin),Ligne 12: CMD9999,quarantine_logs,Commande CMD9999 inexistante dans Commandes ; isolée.,1,Élevée

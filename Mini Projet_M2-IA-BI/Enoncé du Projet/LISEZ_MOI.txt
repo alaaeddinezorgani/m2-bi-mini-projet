@@ -1,0 +1,15 @@
+MINI-PROJET BI COMMERCIAL
+Sources obligatoires : MySQL, CSV, JSON, Excel, XML, TXT.
+
+
+
+Ordre :
+1) Exécuter Base_MySQL.sql dans MySQL Server / Workbench.
+2) Connecter Power BI à la base mini_bi_v1.
+3) Importer CSV, JSON, Excel et XML.
+4) Importer et parser Logs_Transactions.txt.
+5) Réaliser profilage (analyse), nettoyage, intégration et modèle décisionnel.
+
+
+- Les sources contiennent volontairement des anomalies. 
+- Ne pas corriger les fichiers bruts directement : conserver une copie source.

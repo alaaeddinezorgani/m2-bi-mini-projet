@@ -1,0 +1,3210 @@
+[
+  {
+    "event_id": "EV00001",
+    "client_id": "C0086",
+    "event_time": "2026-01-27T10:20:00",
+    "event_type": "view_product",
+    "product_id": "P026",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00002",
+    "client_id": "C0046",
+    "event_time": "2026-02-17T04:34:00",
+    "event_type": "add_to_cart",
+    "product_id": "P054",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00003",
+    "client_id": "C0092",
+    "event_time": "2026-01-03T00:03:00",
+    "event_type": "add_to_cart",
+    "product_id": "P027",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00004",
+    "client_id": "C9999",
+    "event_time": "2026-02-23T18:43:00",
+    "event_type": "search",
+    "product_id": "P005",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00005",
+    "client_id": "C0100",
+    "event_time": "2026-01-30T00:11:00",
+    "event_type": "add_to_cart",
+    "product_id": "P055",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00006",
+    "client_id": "C0003",
+    "event_time": "2026-01-27T22:16:00",
+    "event_type": "search",
+    "product_id": "P010",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00007",
+    "client_id": "C0071",
+    "event_time": "2026-03-30T22:05:00",
+    "event_type": "checkout",
+    "product_id": "P049",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00008",
+    "client_id": "C0061",
+    "event_time": "2026-01-18T20:15:00",
+    "event_type": "checkout",
+    "product_id": "P034",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00009",
+    "client_id": "C0026",
+    "event_time": "date_inconnue",
+    "event_type": "checkout",
+    "product_id": "P023",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00010",
+    "client_id": "C0095",
+    "event_time": "2026-03-10T13:54:00",
+    "event_type": "view_product",
+    "product_id": "P043",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00011",
+    "client_id": "C0089",
+    "event_time": "2026-01-22T02:21:00",
+    "event_type": "checkout",
+    "product_id": "P001",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00012",
+    "client_id": "C0094",
+    "event_time": "2026-03-11T01:36:00",
+    "event_type": "add_to_cart",
+    "product_id": "P017",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00013",
+    "client_id": "C0067",
+    "event_time": "2026-03-06T14:59:00",
+    "event_type": "ADD TO CART",
+    "product_id": "P022",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00014",
+    "client_id": "C0017",
+    "event_time": "2026-01-16T20:18:00",
+    "event_type": "view_product",
+    "product_id": "P011",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00015",
+    "client_id": "C0077",
+    "event_time": "2026-02-13T23:00:00",
+    "event_type": "checkout",
+    "product_id": "P051",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00016",
+    "client_id": "C0044",
+    "event_time": "2026-03-31T21:00:00",
+    "event_type": "view_product",
+    "product_id": "P010",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00017",
+    "client_id": "C0048",
+    "event_time": "2026-03-16T00:58:00",
+    "event_type": "add_to_cart",
+    "product_id": "P034",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00018",
+    "client_id": "C0050",
+    "event_time": "2026-01-06T19:53:00",
+    "event_type": "search",
+    "product_id": "P012",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00019",
+    "client_id": "C0023",
+    "event_time": "2026-03-13T22:06:00",
+    "event_type": "checkout",
+    "product_id": "P037",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00020",
+    "client_id": "C0042",
+    "event_time": "2026-02-05T04:04:00",
+    "event_type": "checkout",
+    "product_id": "P031",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00021",
+    "client_id": "C0033",
+    "event_time": "2026-02-01T00:54:00",
+    "event_type": "search",
+    "product_id": "P020",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00022",
+    "client_id": "C0017",
+    "event_time": "2026-03-10T07:56:00",
+    "event_type": "search",
+    "product_id": "P057",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00023",
+    "client_id": "C0047",
+    "event_time": "2026-02-08T21:27:00",
+    "event_type": "add_to_cart",
+    "product_id": "P044",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00024",
+    "client_id": "C0074",
+    "event_time": "2026-02-15T07:04:00",
+    "event_type": "search",
+    "product_id": "P014",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00025",
+    "client_id": "C0004",
+    "event_time": "2026-03-22T16:30:00",
+    "event_type": "search",
+    "product_id": "P015",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00026",
+    "client_id": "C0066",
+    "event_time": "2026-03-01T16:49:00",
+    "event_type": "add_to_cart",
+    "product_id": "P045",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00027",
+    "client_id": "C0027",
+    "event_time": "2026-02-16T12:12:00",
+    "event_type": "search",
+    "product_id": "P015",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00028",
+    "client_id": "C0047",
+    "event_time": "2026-01-18T15:39:00",
+    "event_type": "view_product",
+    "product_id": "P017",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00029",
+    "client_id": "C0088",
+    "event_time": "2026-01-11T12:57:00",
+    "event_type": "add_to_cart",
+    "product_id": "P030",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00030",
+    "client_id": "C0002",
+    "event_time": "2026-02-18T13:23:00",
+    "event_type": "search",
+    "product_id": "P054",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00031",
+    "client_id": "C0011",
+    "event_time": "2026-02-14T02:53:00",
+    "event_type": "checkout",
+    "product_id": "P014",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00032",
+    "client_id": "C0073",
+    "event_time": "2026-01-26T12:17:00",
+    "event_type": "checkout",
+    "product_id": "P043",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00033",
+    "client_id": "C0041",
+    "event_time": "2026-02-01T21:02:00",
+    "event_type": "add_to_cart",
+    "product_id": "P030",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00034",
+    "client_id": "C0043",
+    "event_time": "2026-03-15T18:42:00",
+    "event_type": "view_product",
+    "product_id": "P045",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00035",
+    "client_id": "C0073",
+    "event_time": "2026-03-19T20:23:00",
+    "event_type": "add_to_cart",
+    "product_id": "P017",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00036",
+    "client_id": "C0006",
+    "event_time": "2026-01-19T09:43:00",
+    "event_type": "add_to_cart",
+    "product_id": "P052",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00037",
+    "client_id": "C0056",
+    "event_time": "2026-03-11T21:34:00",
+    "event_type": "search",
+    "product_id": "P044",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00038",
+    "client_id": "C0034",
+    "event_time": "2026-02-16T07:34:00",
+    "event_type": "search",
+    "product_id": "P047",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00039",
+    "client_id": "C0018",
+    "event_time": "2026-02-04T18:28:00",
+    "event_type": "checkout",
+    "product_id": "P001",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00040",
+    "client_id": "C0046",
+    "event_time": "2026-02-08T19:20:00",
+    "event_type": "view_product",
+    "product_id": "P024",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00041",
+    "client_id": "C0084",
+    "event_time": "2026-02-16T13:47:00",
+    "event_type": "view_product",
+    "product_id": "P017",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00042",
+    "client_id": "C0027",
+    "event_time": "2026-03-22T01:46:00",
+    "event_type": "checkout",
+    "product_id": "P054",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00043",
+    "client_id": "C0026",
+    "event_time": "2026-01-11T21:04:00",
+    "event_type": "checkout",
+    "product_id": "P024",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00044",
+    "client_id": "C0064",
+    "event_time": "2026-01-28T03:32:00",
+    "event_type": "view_product",
+    "product_id": "P030",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00045",
+    "client_id": "C0025",
+    "event_time": "2026-03-13T09:28:00",
+    "event_type": "search",
+    "product_id": "P038",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00046",
+    "client_id": "C0059",
+    "event_time": "2026-03-31T06:29:00",
+    "event_type": "search",
+    "product_id": "P053",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00047",
+    "client_id": "C0055",
+    "event_time": "2026-02-16T01:36:00",
+    "event_type": "checkout",
+    "product_id": "P015",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00048",
+    "client_id": "C0015",
+    "event_time": "2026-01-23T19:29:00",
+    "event_type": "checkout",
+    "product_id": "P013",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00049",
+    "client_id": "C0037",
+    "event_time": "2026-01-08T23:05:00",
+    "event_type": "view_product",
+    "product_id": "P041",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00050",
+    "client_id": "C0057",
+    "event_time": "2026-03-31T18:27:00",
+    "event_type": "checkout",
+    "product_id": "P022",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00051",
+    "client_id": "C0066",
+    "event_time": "2026-01-13T12:03:00",
+    "event_type": "add_to_cart",
+    "product_id": "P044",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00052",
+    "client_id": "C0058",
+    "event_time": "2026-01-04T02:25:00",
+    "event_type": "view_product",
+    "product_id": "P040",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00053",
+    "client_id": "C0067",
+    "event_time": "2026-02-13T12:10:00",
+    "event_type": "search",
+    "product_id": "P042",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00054",
+    "client_id": "C0048",
+    "event_time": "2026-03-20T07:55:00",
+    "event_type": "view_product",
+    "product_id": "P002",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00055",
+    "client_id": "C0080",
+    "event_time": "2026-01-24T01:37:00",
+    "event_type": "checkout",
+    "product_id": "P009",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00056",
+    "client_id": "C0068",
+    "event_time": "2026-01-04T01:31:00",
+    "event_type": "search",
+    "product_id": "P015",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00057",
+    "client_id": "C0039",
+    "event_time": "2026-01-06T03:08:00",
+    "event_type": "add_to_cart",
+    "product_id": "P006",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00058",
+    "client_id": "C0082",
+    "event_time": "2026-01-24T10:15:00",
+    "event_type": "search",
+    "product_id": "P048",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00059",
+    "client_id": "C0060",
+    "event_time": "2026-01-26T11:38:00",
+    "event_type": "checkout",
+    "product_id": "P005",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00060",
+    "client_id": "C0023",
+    "event_time": "2026-03-04T06:58:00",
+    "event_type": "add_to_cart",
+    "product_id": "P022",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00061",
+    "client_id": "C0012",
+    "event_time": "2026-03-20T20:31:00",
+    "event_type": "checkout",
+    "product_id": "P054",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00062",
+    "client_id": "C0028",
+    "event_time": "2026-03-17T00:19:00",
+    "event_type": "add_to_cart",
+    "product_id": "P005",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00063",
+    "client_id": "C0041",
+    "event_time": "2026-03-19T08:06:00",
+    "event_type": "view_product",
+    "product_id": "P022",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00064",
+    "client_id": "C0054",
+    "event_time": "2026-01-30T02:48:00",
+    "event_type": "add_to_cart",
+    "product_id": "P040",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00065",
+    "client_id": "C0005",
+    "event_time": "2026-02-14T12:06:00",
+    "event_type": "search",
+    "product_id": "P057",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00066",
+    "client_id": "C0069",
+    "event_time": "2026-02-12T16:59:00",
+    "event_type": "search",
+    "product_id": "P003",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00067",
+    "client_id": "C0081",
+    "event_time": "2026-03-09T10:39:00",
+    "event_type": "search",
+    "product_id": "P007",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00068",
+    "client_id": "C0033",
+    "event_time": "2026-01-15T20:23:00",
+    "event_type": "checkout",
+    "product_id": "P004",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00069",
+    "client_id": "C0078",
+    "event_time": "2026-01-14T05:53:00",
+    "event_type": "checkout",
+    "product_id": "P032",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00070",
+    "client_id": "C0002",
+    "event_time": "2026-02-14T04:57:00",
+    "event_type": "search",
+    "product_id": "P049",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00071",
+    "client_id": "C0076",
+    "event_time": "2026-03-02T12:47:00",
+    "event_type": "search",
+    "product_id": "P009",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00072",
+    "client_id": "C0018",
+    "event_time": "2026-03-25T20:49:00",
+    "event_type": "search",
+    "product_id": "P057",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00073",
+    "client_id": "C0086",
+    "event_time": "2026-02-06T03:18:00",
+    "event_type": "view_product",
+    "product_id": "P043",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00074",
+    "client_id": "C0069",
+    "event_time": "2026-02-02T06:02:00",
+    "event_type": "add_to_cart",
+    "product_id": "P051",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00075",
+    "client_id": "C0046",
+    "event_time": "2026-03-26T04:53:00",
+    "event_type": "checkout",
+    "product_id": "P039",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00076",
+    "client_id": "C0076",
+    "event_time": "2026-03-03T17:33:00",
+    "event_type": "checkout",
+    "product_id": "P015",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00077",
+    "client_id": "C0062",
+    "event_time": "2026-01-08T18:58:00",
+    "event_type": "view_product",
+    "product_id": "P039",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00078",
+    "client_id": "C0076",
+    "event_time": "2026-01-06T04:05:00",
+    "event_type": "checkout",
+    "product_id": "P007",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00079",
+    "client_id": "C0032",
+    "event_time": "2026-02-04T12:51:00",
+    "event_type": "add_to_cart",
+    "product_id": "P059",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00080",
+    "client_id": "C0001",
+    "event_time": "2026-03-30T02:34:00",
+    "event_type": "checkout",
+    "product_id": "P051",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00081",
+    "client_id": "C0060",
+    "event_time": "2026-02-16T19:40:00",
+    "event_type": "view_product",
+    "product_id": "P013",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00082",
+    "client_id": "C0066",
+    "event_time": "2026-01-23T19:32:00",
+    "event_type": "search",
+    "product_id": "P029",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00083",
+    "client_id": "C0026",
+    "event_time": "2026-02-21T02:50:00",
+    "event_type": "add_to_cart",
+    "product_id": "P001",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00084",
+    "client_id": "C0095",
+    "event_time": "2026-02-09T19:20:00",
+    "event_type": "checkout",
+    "product_id": "P048",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00085",
+    "client_id": "C0080",
+    "event_time": "2026-03-11T14:14:00",
+    "event_type": "checkout",
+    "product_id": "P013",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00086",
+    "client_id": "C0044",
+    "event_time": "2026-02-17T21:56:00",
+    "event_type": "view_product",
+    "product_id": "P026",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00087",
+    "client_id": "C0085",
+    "event_time": "2026-02-16T21:29:00",
+    "event_type": "add_to_cart",
+    "product_id": "P034",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00088",
+    "client_id": "C0027",
+    "event_time": "2026-03-01T06:35:00",
+    "event_type": "add_to_cart",
+    "product_id": "P022",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00089",
+    "client_id": "C0014",
+    "event_time": "2026-02-16T20:31:00",
+    "event_type": "checkout",
+    "product_id": "P056",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00090",
+    "client_id": "C0050",
+    "event_time": "2026-03-24T20:05:00",
+    "event_type": "view_product",
+    "product_id": "P022",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00091",
+    "client_id": "C0090",
+    "event_time": "2026-01-18T08:29:00",
+    "event_type": "view_product",
+    "product_id": "P005",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00092",
+    "client_id": "C0016",
+    "event_time": "2026-01-19T04:58:00",
+    "event_type": "add_to_cart",
+    "product_id": "P029",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00093",
+    "client_id": "C0016",
+    "event_time": "2026-01-15T23:01:00",
+    "event_type": "view_product",
+    "product_id": "P034",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00094",
+    "client_id": "C0064",
+    "event_time": "2026-03-15T16:30:00",
+    "event_type": "checkout",
+    "product_id": "P008",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00095",
+    "client_id": "C0072",
+    "event_time": "2026-01-28T14:13:00",
+    "event_type": "view_product",
+    "product_id": "P026",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00096",
+    "client_id": "C0095",
+    "event_time": "2026-01-18T04:26:00",
+    "event_type": "add_to_cart",
+    "product_id": "P010",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00097",
+    "client_id": "C0026",
+    "event_time": "2026-02-14T07:11:00",
+    "event_type": "search",
+    "product_id": "P045",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00098",
+    "client_id": "C0072",
+    "event_time": "2026-03-21T19:40:00",
+    "event_type": "view_product",
+    "product_id": "P045",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00099",
+    "client_id": "C0007",
+    "event_time": "2026-02-25T11:04:00",
+    "event_type": "view_product",
+    "product_id": "P001",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00100",
+    "client_id": "C0064",
+    "event_time": "2026-02-01T02:18:00",
+    "event_type": "add_to_cart",
+    "product_id": "P023",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00101",
+    "client_id": "C0023",
+    "event_time": "2026-02-15T18:56:00",
+    "event_type": "checkout",
+    "product_id": "P017",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00102",
+    "client_id": "C0056",
+    "event_time": "2026-03-10T03:19:00",
+    "event_type": "search",
+    "product_id": "P006",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00103",
+    "client_id": "C0050",
+    "event_time": "2026-02-05T08:06:00",
+    "event_type": "checkout",
+    "product_id": "P032",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00104",
+    "client_id": "C0011",
+    "event_time": "2026-01-11T00:57:00",
+    "event_type": "checkout",
+    "product_id": "P055",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00105",
+    "client_id": "C0048",
+    "event_time": "2026-02-27T07:41:00",
+    "event_type": "view_product",
+    "product_id": "P016",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00106",
+    "client_id": "C0084",
+    "event_time": "2026-01-19T02:54:00",
+    "event_type": "add_to_cart",
+    "product_id": "P014",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00107",
+    "client_id": "C0059",
+    "event_time": "2026-01-03T20:16:00",
+    "event_type": "search",
+    "product_id": "P037",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00108",
+    "client_id": "C0022",
+    "event_time": "2026-03-30T17:30:00",
+    "event_type": "search",
+    "product_id": "P029",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00109",
+    "client_id": "C0092",
+    "event_time": "2026-01-23T03:46:00",
+    "event_type": "search",
+    "product_id": "P044",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00110",
+    "client_id": "C0008",
+    "event_time": "2026-01-20T00:22:00",
+    "event_type": "search",
+    "product_id": "P029",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00111",
+    "client_id": "C0015",
+    "event_time": "2026-03-28T16:27:00",
+    "event_type": "search",
+    "product_id": "P058",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00112",
+    "client_id": "C0005",
+    "event_time": "2026-02-09T14:52:00",
+    "event_type": "add_to_cart",
+    "product_id": "P018",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00113",
+    "client_id": "C0097",
+    "event_time": "2026-02-05T07:35:00",
+    "event_type": "checkout",
+    "product_id": "P042",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00114",
+    "client_id": "C0070",
+    "event_time": "2026-01-29T05:51:00",
+    "event_type": "search",
+    "product_id": "P057",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00115",
+    "client_id": "C0036",
+    "event_time": "2026-02-26T02:15:00",
+    "event_type": "add_to_cart",
+    "product_id": "P009",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00116",
+    "client_id": "C0022",
+    "event_time": "2026-03-24T09:36:00",
+    "event_type": "view_product",
+    "product_id": "P036",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00117",
+    "client_id": "C0087",
+    "event_time": "2026-01-02T11:56:00",
+    "event_type": "checkout",
+    "product_id": "P016",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00118",
+    "client_id": "C0037",
+    "event_time": "2026-01-28T22:58:00",
+    "event_type": "view_product",
+    "product_id": "P020",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00119",
+    "client_id": "C0067",
+    "event_time": "2026-03-11T00:16:00",
+    "event_type": "add_to_cart",
+    "product_id": "P028",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00120",
+    "client_id": "C0097",
+    "event_time": "2026-02-13T02:47:00",
+    "event_type": "checkout",
+    "product_id": "P025",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00121",
+    "client_id": "C0086",
+    "event_time": "2026-03-01T18:31:00",
+    "event_type": "search",
+    "product_id": "P041",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00122",
+    "client_id": "C0095",
+    "event_time": "2026-01-02T01:47:00",
+    "event_type": "search",
+    "product_id": "P049",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00123",
+    "client_id": "C0039",
+    "event_time": "2026-02-08T12:46:00",
+    "event_type": "add_to_cart",
+    "product_id": "P003",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00124",
+    "client_id": "C0061",
+    "event_time": "2026-01-31T13:05:00",
+    "event_type": "search",
+    "product_id": "P015",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00125",
+    "client_id": "C0027",
+    "event_time": "2026-01-07T06:32:00",
+    "event_type": "view_product",
+    "product_id": "P002",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00126",
+    "client_id": "C0069",
+    "event_time": "2026-01-19T20:55:00",
+    "event_type": "view_product",
+    "product_id": "P050",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00127",
+    "client_id": "C0014",
+    "event_time": "2026-03-11T13:33:00",
+    "event_type": "add_to_cart",
+    "product_id": "P017",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00128",
+    "client_id": "C0047",
+    "event_time": "2026-02-05T08:53:00",
+    "event_type": "checkout",
+    "product_id": "P020",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00129",
+    "client_id": "C0077",
+    "event_time": "2026-03-28T08:39:00",
+    "event_type": "checkout",
+    "product_id": "P010",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00130",
+    "client_id": "C0096",
+    "event_time": "2026-01-01T01:58:00",
+    "event_type": "view_product",
+    "product_id": "P001",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00131",
+    "client_id": "C0035",
+    "event_time": "2026-01-29T00:05:00",
+    "event_type": "search",
+    "product_id": "P014",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00132",
+    "client_id": "C0029",
+    "event_time": "2026-03-28T15:06:00",
+    "event_type": "add_to_cart",
+    "product_id": "P030",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00133",
+    "client_id": "C0039",
+    "event_time": "2026-01-31T07:16:00",
+    "event_type": "add_to_cart",
+    "product_id": "P037",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00134",
+    "client_id": "C0066",
+    "event_time": "2026-03-31T05:52:00",
+    "event_type": "view_product",
+    "product_id": "P053",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00135",
+    "client_id": "C0020",
+    "event_time": "2026-01-18T08:33:00",
+    "event_type": "view_product",
+    "product_id": "P001",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00136",
+    "client_id": "C0072",
+    "event_time": "2026-01-04T02:17:00",
+    "event_type": "search",
+    "product_id": "P054",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00137",
+    "client_id": "C0054",
+    "event_time": "2026-01-13T02:07:00",
+    "event_type": "add_to_cart",
+    "product_id": "P038",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00138",
+    "client_id": "C0050",
+    "event_time": "2026-03-25T16:32:00",
+    "event_type": "checkout",
+    "product_id": "P019",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00139",
+    "client_id": "C0064",
+    "event_time": "2026-02-07T22:40:00",
+    "event_type": "add_to_cart",
+    "product_id": "P013",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00140",
+    "client_id": "C0009",
+    "event_time": "2026-03-30T05:51:00",
+    "event_type": "view_product",
+    "product_id": "P049",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00141",
+    "client_id": "C0043",
+    "event_time": "2026-03-28T21:30:00",
+    "event_type": "view_product",
+    "product_id": "P002",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00142",
+    "client_id": "C0036",
+    "event_time": "2026-03-30T01:49:00",
+    "event_type": "search",
+    "product_id": "P043",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00143",
+    "client_id": "C0033",
+    "event_time": "2026-03-13T18:04:00",
+    "event_type": "add_to_cart",
+    "product_id": "P052",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00144",
+    "client_id": "C0095",
+    "event_time": "2026-02-20T06:54:00",
+    "event_type": "view_product",
+    "product_id": "P019",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00145",
+    "client_id": "C0034",
+    "event_time": "2026-02-06T01:49:00",
+    "event_type": "search",
+    "product_id": "P031",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00146",
+    "client_id": "C0060",
+    "event_time": "2026-01-11T13:31:00",
+    "event_type": "add_to_cart",
+    "product_id": "P009",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00147",
+    "client_id": "C0078",
+    "event_time": "2026-02-11T10:01:00",
+    "event_type": "search",
+    "product_id": "P027",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00148",
+    "client_id": "C0033",
+    "event_time": "2026-01-23T20:02:00",
+    "event_type": "view_product",
+    "product_id": "P059",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00149",
+    "client_id": "C0027",
+    "event_time": "2026-03-09T14:30:00",
+    "event_type": "add_to_cart",
+    "product_id": "P020",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00150",
+    "client_id": "C0089",
+    "event_time": "2026-03-23T12:07:00",
+    "event_type": "search",
+    "product_id": "P001",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00151",
+    "client_id": "C0073",
+    "event_time": "2026-02-04T09:08:00",
+    "event_type": "add_to_cart",
+    "product_id": "P040",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00152",
+    "client_id": "C0017",
+    "event_time": "2026-03-04T02:24:00",
+    "event_type": "search",
+    "product_id": "P059",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00153",
+    "client_id": "C0076",
+    "event_time": "2026-03-09T14:28:00",
+    "event_type": "view_product",
+    "product_id": "P001",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00154",
+    "client_id": "C0019",
+    "event_time": "2026-02-13T13:34:00",
+    "event_type": "view_product",
+    "product_id": "P049",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00155",
+    "client_id": "C0044",
+    "event_time": "2026-01-23T22:42:00",
+    "event_type": "view_product",
+    "product_id": "P013",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00156",
+    "client_id": "C0013",
+    "event_time": "2026-03-07T20:25:00",
+    "event_type": "view_product",
+    "product_id": "P033",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00157",
+    "client_id": "C0051",
+    "event_time": "2026-03-30T01:07:00",
+    "event_type": "search",
+    "product_id": "P003",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00158",
+    "client_id": "C0099",
+    "event_time": "2026-01-29T07:05:00",
+    "event_type": "checkout",
+    "product_id": "P049",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00159",
+    "client_id": "C0052",
+    "event_time": "2026-03-20T16:39:00",
+    "event_type": "checkout",
+    "product_id": "P048",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00160",
+    "client_id": "C0086",
+    "event_time": "2026-03-01T09:06:00",
+    "event_type": "checkout",
+    "product_id": "P022",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00161",
+    "client_id": "C0056",
+    "event_time": "2026-01-21T18:56:00",
+    "event_type": "view_product",
+    "product_id": "P010",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00162",
+    "client_id": "C0046",
+    "event_time": "2026-03-13T02:00:00",
+    "event_type": "add_to_cart",
+    "product_id": "P019",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00163",
+    "client_id": "C0018",
+    "event_time": "2026-03-02T19:51:00",
+    "event_type": "checkout",
+    "product_id": "P044",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00164",
+    "client_id": "C0028",
+    "event_time": "2026-02-06T23:00:00",
+    "event_type": "view_product",
+    "product_id": "P007",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00165",
+    "client_id": "C0008",
+    "event_time": "2026-03-14T07:49:00",
+    "event_type": "view_product",
+    "product_id": "P018",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00166",
+    "client_id": "C0035",
+    "event_time": "2026-03-11T07:56:00",
+    "event_type": "search",
+    "product_id": "P033",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00167",
+    "client_id": "C0029",
+    "event_time": "2026-03-01T20:36:00",
+    "event_type": "view_product",
+    "product_id": "P032",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00168",
+    "client_id": "C0034",
+    "event_time": "2026-03-14T14:15:00",
+    "event_type": "checkout",
+    "product_id": "P050",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00169",
+    "client_id": "C0090",
+    "event_time": "2026-02-08T08:03:00",
+    "event_type": "view_product",
+    "product_id": "P056",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00170",
+    "client_id": "C0038",
+    "event_time": "2026-03-10T10:00:00",
+    "event_type": "add_to_cart",
+    "product_id": "P045",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00171",
+    "client_id": "C0064",
+    "event_time": "2026-02-24T00:58:00",
+    "event_type": "add_to_cart",
+    "product_id": "P031",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00172",
+    "client_id": "C0045",
+    "event_time": "2026-02-12T16:15:00",
+    "event_type": "add_to_cart",
+    "product_id": "P058",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00173",
+    "client_id": "C0055",
+    "event_time": "2026-03-11T20:08:00",
+    "event_type": "add_to_cart",
+    "product_id": "P039",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00174",
+    "client_id": "C0025",
+    "event_time": "2026-02-19T23:13:00",
+    "event_type": "view_product",
+    "product_id": "P053",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00175",
+    "client_id": "C0037",
+    "event_time": "2026-01-18T02:02:00",
+    "event_type": "checkout",
+    "product_id": "P030",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00176",
+    "client_id": "C0063",
+    "event_time": "2026-01-27T13:05:00",
+    "event_type": "search",
+    "product_id": "P039",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00177",
+    "client_id": "C0086",
+    "event_time": "2026-02-23T02:35:00",
+    "event_type": "view_product",
+    "product_id": "P050",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00178",
+    "client_id": "C0062",
+    "event_time": "2026-03-09T03:31:00",
+    "event_type": "add_to_cart",
+    "product_id": "P052",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00179",
+    "client_id": "C0033",
+    "event_time": "2026-02-06T10:22:00",
+    "event_type": "add_to_cart",
+    "product_id": "P009",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00180",
+    "client_id": "C0013",
+    "event_time": "2026-02-25T04:10:00",
+    "event_type": "view_product",
+    "product_id": "P026",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00181",
+    "client_id": "C0058",
+    "event_time": "2026-02-10T13:40:00",
+    "event_type": "add_to_cart",
+    "product_id": "P041",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00182",
+    "client_id": "C0043",
+    "event_time": "2026-03-29T15:10:00",
+    "event_type": "checkout",
+    "product_id": "P006",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00183",
+    "client_id": "C0055",
+    "event_time": "2026-01-03T16:58:00",
+    "event_type": "add_to_cart",
+    "product_id": "P057",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00184",
+    "client_id": "C0078",
+    "event_time": "2026-03-10T00:40:00",
+    "event_type": "add_to_cart",
+    "product_id": "P053",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00185",
+    "client_id": "C0094",
+    "event_time": "2026-03-13T10:21:00",
+    "event_type": "add_to_cart",
+    "product_id": "P053",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00186",
+    "client_id": "C0087",
+    "event_time": "2026-02-25T13:33:00",
+    "event_type": "checkout",
+    "product_id": "P034",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00187",
+    "client_id": "C0007",
+    "event_time": "2026-03-13T18:55:00",
+    "event_type": "add_to_cart",
+    "product_id": "P014",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00188",
+    "client_id": "C0066",
+    "event_time": "2026-01-01T16:59:00",
+    "event_type": "checkout",
+    "product_id": "P050",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00189",
+    "client_id": "C0004",
+    "event_time": "2026-03-03T08:28:00",
+    "event_type": "search",
+    "product_id": "P005",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00190",
+    "client_id": "C0043",
+    "event_time": "2026-03-13T00:49:00",
+    "event_type": "add_to_cart",
+    "product_id": "P036",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00191",
+    "client_id": "C0080",
+    "event_time": "2026-02-03T05:08:00",
+    "event_type": "add_to_cart",
+    "product_id": "P054",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00192",
+    "client_id": "C0033",
+    "event_time": "2026-01-10T00:27:00",
+    "event_type": "view_product",
+    "product_id": "P057",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00193",
+    "client_id": "C0033",
+    "event_time": "2026-03-09T18:41:00",
+    "event_type": "search",
+    "product_id": "P015",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00194",
+    "client_id": "C0033",
+    "event_time": "2026-03-28T16:30:00",
+    "event_type": "add_to_cart",
+    "product_id": "P033",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00195",
+    "client_id": "C0054",
+    "event_time": "2026-03-07T21:41:00",
+    "event_type": "search",
+    "product_id": "P018",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00196",
+    "client_id": "C0080",
+    "event_time": "2026-03-08T15:22:00",
+    "event_type": "checkout",
+    "product_id": "P004",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00197",
+    "client_id": "C0035",
+    "event_time": "2026-01-14T07:32:00",
+    "event_type": "add_to_cart",
+    "product_id": "P006",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00198",
+    "client_id": "C0092",
+    "event_time": "2026-01-01T19:59:00",
+    "event_type": "search",
+    "product_id": "P008",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00199",
+    "client_id": "C0041",
+    "event_time": "2026-01-17T16:49:00",
+    "event_type": "checkout",
+    "product_id": "P015",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00200",
+    "client_id": "C0087",
+    "event_time": "2026-01-21T12:30:00",
+    "event_type": "add_to_cart",
+    "product_id": "P032",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00201",
+    "client_id": "C0020",
+    "event_time": "2026-03-09T08:20:00",
+    "event_type": "add_to_cart",
+    "product_id": "P005",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00202",
+    "client_id": "C0068",
+    "event_time": "2026-02-21T04:31:00",
+    "event_type": "view_product",
+    "product_id": "P031",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00203",
+    "client_id": "C0084",
+    "event_time": "2026-03-07T07:29:00",
+    "event_type": "search",
+    "product_id": "P028",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00204",
+    "client_id": "C0071",
+    "event_time": "2026-01-17T09:48:00",
+    "event_type": "view_product",
+    "product_id": "P048",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00205",
+    "client_id": "C0074",
+    "event_time": "2026-02-22T18:47:00",
+    "event_type": "checkout",
+    "product_id": "P007",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00206",
+    "client_id": "C0015",
+    "event_time": "2026-03-31T21:31:00",
+    "event_type": "add_to_cart",
+    "product_id": "P039",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00207",
+    "client_id": "C0080",
+    "event_time": "2026-01-24T00:48:00",
+    "event_type": "checkout",
+    "product_id": "P042",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00208",
+    "client_id": "C0094",
+    "event_time": "2026-01-10T05:48:00",
+    "event_type": "search",
+    "product_id": "P032",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00209",
+    "client_id": "C0043",
+    "event_time": "2026-02-20T09:44:00",
+    "event_type": "add_to_cart",
+    "product_id": "P012",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00210",
+    "client_id": "C0041",
+    "event_time": "2026-01-15T05:01:00",
+    "event_type": "view_product",
+    "product_id": "P013",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00211",
+    "client_id": "C0100",
+    "event_time": "2026-03-20T07:14:00",
+    "event_type": "checkout",
+    "product_id": "P047",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00212",
+    "client_id": "C0013",
+    "event_time": "2026-03-08T09:09:00",
+    "event_type": "view_product",
+    "product_id": "P053",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00213",
+    "client_id": "C0083",
+    "event_time": "2026-01-21T17:14:00",
+    "event_type": "view_product",
+    "product_id": "P048",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00214",
+    "client_id": "C0034",
+    "event_time": "2026-02-02T03:26:00",
+    "event_type": "search",
+    "product_id": "P012",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00215",
+    "client_id": "C0036",
+    "event_time": "2026-02-12T21:08:00",
+    "event_type": "view_product",
+    "product_id": "P007",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00216",
+    "client_id": "C0086",
+    "event_time": "2026-01-19T14:02:00",
+    "event_type": "view_product",
+    "product_id": "P020",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00217",
+    "client_id": "C0041",
+    "event_time": "2026-01-06T05:22:00",
+    "event_type": "view_product",
+    "product_id": "P044",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00218",
+    "client_id": "C0016",
+    "event_time": "2026-03-21T18:51:00",
+    "event_type": "search",
+    "product_id": "P035",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00219",
+    "client_id": "C0049",
+    "event_time": "2026-03-23T20:19:00",
+    "event_type": "search",
+    "product_id": "P028",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00220",
+    "client_id": "C0097",
+    "event_time": "2026-01-30T22:35:00",
+    "event_type": "checkout",
+    "product_id": "P046",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00221",
+    "client_id": "C0080",
+    "event_time": "2026-01-03T13:47:00",
+    "event_type": "view_product",
+    "product_id": "P019",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00222",
+    "client_id": "C0063",
+    "event_time": "2026-01-23T11:29:00",
+    "event_type": "add_to_cart",
+    "product_id": "P043",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00223",
+    "client_id": "C0002",
+    "event_time": "2026-03-27T12:22:00",
+    "event_type": "view_product",
+    "product_id": "P008",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00224",
+    "client_id": "C0045",
+    "event_time": "2026-01-02T09:36:00",
+    "event_type": "add_to_cart",
+    "product_id": "P056",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00225",
+    "client_id": "C0093",
+    "event_time": "2026-03-02T18:50:00",
+    "event_type": "search",
+    "product_id": "P051",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00226",
+    "client_id": "C0048",
+    "event_time": "2026-02-13T04:28:00",
+    "event_type": "search",
+    "product_id": "P017",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00227",
+    "client_id": "C0095",
+    "event_time": "2026-03-04T09:37:00",
+    "event_type": "view_product",
+    "product_id": "P015",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00228",
+    "client_id": "C0061",
+    "event_time": "2026-02-20T16:45:00",
+    "event_type": "view_product",
+    "product_id": "P052",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00229",
+    "client_id": "C0092",
+    "event_time": "2026-03-19T22:38:00",
+    "event_type": "view_product",
+    "product_id": "P049",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00230",
+    "client_id": "C0039",
+    "event_time": "2026-01-31T06:01:00",
+    "event_type": "view_product",
+    "product_id": "P037",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00231",
+    "client_id": "C0025",
+    "event_time": "2026-01-03T03:37:00",
+    "event_type": "checkout",
+    "product_id": "P033",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00232",
+    "client_id": "C0054",
+    "event_time": "2026-02-12T08:34:00",
+    "event_type": "view_product",
+    "product_id": "P048",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00233",
+    "client_id": "C0057",
+    "event_time": "2026-02-15T09:32:00",
+    "event_type": "add_to_cart",
+    "product_id": "P016",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00234",
+    "client_id": "C0041",
+    "event_time": "2026-03-15T14:28:00",
+    "event_type": "view_product",
+    "product_id": "P038",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00235",
+    "client_id": "C0004",
+    "event_time": "2026-03-31T09:21:00",
+    "event_type": "search",
+    "product_id": "P015",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00236",
+    "client_id": "C0071",
+    "event_time": "2026-02-05T03:08:00",
+    "event_type": "add_to_cart",
+    "product_id": "P028",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00237",
+    "client_id": "C0083",
+    "event_time": "2026-03-13T06:14:00",
+    "event_type": "view_product",
+    "product_id": "P007",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00238",
+    "client_id": "C0060",
+    "event_time": "2026-02-03T03:32:00",
+    "event_type": "checkout",
+    "product_id": "P049",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00239",
+    "client_id": "C0015",
+    "event_time": "2026-02-23T07:56:00",
+    "event_type": "view_product",
+    "product_id": "P055",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00240",
+    "client_id": "C0012",
+    "event_time": "2026-02-12T15:17:00",
+    "event_type": "checkout",
+    "product_id": "P036",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00241",
+    "client_id": "C0099",
+    "event_time": "2026-01-06T02:28:00",
+    "event_type": "view_product",
+    "product_id": "P020",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00242",
+    "client_id": "C0074",
+    "event_time": "2026-03-13T12:56:00",
+    "event_type": "view_product",
+    "product_id": "P022",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00243",
+    "client_id": "C0068",
+    "event_time": "2026-02-27T17:38:00",
+    "event_type": "add_to_cart",
+    "product_id": "P007",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00244",
+    "client_id": "C0048",
+    "event_time": "2026-01-01T18:53:00",
+    "event_type": "view_product",
+    "product_id": "P024",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00245",
+    "client_id": "C0075",
+    "event_time": "2026-02-21T03:01:00",
+    "event_type": "add_to_cart",
+    "product_id": "P026",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00246",
+    "client_id": "C0095",
+    "event_time": "2026-03-30T15:36:00",
+    "event_type": "view_product",
+    "product_id": "P037",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00247",
+    "client_id": "C0057",
+    "event_time": "2026-03-08T03:46:00",
+    "event_type": "search",
+    "product_id": "P032",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00248",
+    "client_id": "C0006",
+    "event_time": "2026-01-07T13:42:00",
+    "event_type": "view_product",
+    "product_id": "P036",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00249",
+    "client_id": "C0029",
+    "event_time": "2026-03-20T12:43:00",
+    "event_type": "view_product",
+    "product_id": "P019",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00250",
+    "client_id": "C0056",
+    "event_time": "2026-02-28T16:12:00",
+    "event_type": "view_product",
+    "product_id": "P059",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00251",
+    "client_id": "C0031",
+    "event_time": "2026-02-04T19:35:00",
+    "event_type": "checkout",
+    "product_id": "P040",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00252",
+    "client_id": "C0042",
+    "event_time": "2026-03-25T14:23:00",
+    "event_type": "view_product",
+    "product_id": "P031",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00253",
+    "client_id": "C0028",
+    "event_time": "2026-01-15T10:07:00",
+    "event_type": "view_product",
+    "product_id": "P019",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00254",
+    "client_id": "C0095",
+    "event_time": "2026-03-07T10:17:00",
+    "event_type": "search",
+    "product_id": "P045",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00255",
+    "client_id": "C0067",
+    "event_time": "2026-02-28T07:54:00",
+    "event_type": "add_to_cart",
+    "product_id": "P021",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00256",
+    "client_id": "C0048",
+    "event_time": "2026-01-10T17:58:00",
+    "event_type": "view_product",
+    "product_id": "P027",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00257",
+    "client_id": "C0082",
+    "event_time": "2026-03-11T22:31:00",
+    "event_type": "checkout",
+    "product_id": "P054",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00258",
+    "client_id": "C0035",
+    "event_time": "2026-01-03T03:34:00",
+    "event_type": "search",
+    "product_id": "P050",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00259",
+    "client_id": "C0002",
+    "event_time": "2026-03-31T05:23:00",
+    "event_type": "view_product",
+    "product_id": "P052",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00260",
+    "client_id": "C0081",
+    "event_time": "2026-03-18T02:39:00",
+    "event_type": "checkout",
+    "product_id": "P023",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00261",
+    "client_id": "C0087",
+    "event_time": "2026-01-26T15:51:00",
+    "event_type": "view_product",
+    "product_id": "P018",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00262",
+    "client_id": "C0019",
+    "event_time": "2026-02-04T02:46:00",
+    "event_type": "view_product",
+    "product_id": "P019",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00263",
+    "client_id": "C0015",
+    "event_time": "2026-01-14T22:05:00",
+    "event_type": "view_product",
+    "product_id": "P033",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00264",
+    "client_id": "C0027",
+    "event_time": "2026-03-14T04:00:00",
+    "event_type": "add_to_cart",
+    "product_id": "P001",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00265",
+    "client_id": "C0078",
+    "event_time": "2026-02-11T22:29:00",
+    "event_type": "checkout",
+    "product_id": "P024",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00266",
+    "client_id": "C0062",
+    "event_time": "2026-03-09T15:48:00",
+    "event_type": "search",
+    "product_id": "P014",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00267",
+    "client_id": "C0080",
+    "event_time": "2026-02-19T13:12:00",
+    "event_type": "search",
+    "product_id": "P034",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00268",
+    "client_id": "C0073",
+    "event_time": "2026-02-03T19:18:00",
+    "event_type": "search",
+    "product_id": "P021",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00269",
+    "client_id": "C0047",
+    "event_time": "2026-01-11T01:59:00",
+    "event_type": "search",
+    "product_id": "P049",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00270",
+    "client_id": "C0050",
+    "event_time": "2026-01-30T00:45:00",
+    "event_type": "search",
+    "product_id": "P028",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00271",
+    "client_id": "C0089",
+    "event_time": "2026-01-29T04:20:00",
+    "event_type": "search",
+    "product_id": "P005",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00272",
+    "client_id": "C0013",
+    "event_time": "2026-02-06T22:26:00",
+    "event_type": "search",
+    "product_id": "P017",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00273",
+    "client_id": "C0091",
+    "event_time": "2026-01-16T04:18:00",
+    "event_type": "add_to_cart",
+    "product_id": "P048",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00274",
+    "client_id": "C0010",
+    "event_time": "2026-01-28T05:31:00",
+    "event_type": "add_to_cart",
+    "product_id": "P055",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00275",
+    "client_id": "C0090",
+    "event_time": "2026-02-27T12:38:00",
+    "event_type": "view_product",
+    "product_id": "P020",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00276",
+    "client_id": "C0065",
+    "event_time": "2026-02-13T00:04:00",
+    "event_type": "add_to_cart",
+    "product_id": "P055",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00277",
+    "client_id": "C0077",
+    "event_time": "2026-03-07T18:52:00",
+    "event_type": "view_product",
+    "product_id": "P058",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00278",
+    "client_id": "C0033",
+    "event_time": "2026-03-23T06:49:00",
+    "event_type": "search",
+    "product_id": "P025",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00279",
+    "client_id": "C0053",
+    "event_time": "2026-01-10T03:58:00",
+    "event_type": "view_product",
+    "product_id": "P057",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00280",
+    "client_id": "C0050",
+    "event_time": "2026-03-10T09:48:00",
+    "event_type": "search",
+    "product_id": "P007",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00281",
+    "client_id": "C0048",
+    "event_time": "2026-03-06T21:42:00",
+    "event_type": "view_product",
+    "product_id": "P056",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00282",
+    "client_id": "C0010",
+    "event_time": "2026-02-06T09:54:00",
+    "event_type": "view_product",
+    "product_id": "P052",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00283",
+    "client_id": "C0032",
+    "event_time": "2026-02-26T02:23:00",
+    "event_type": "checkout",
+    "product_id": "P023",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00284",
+    "client_id": "C0007",
+    "event_time": "2026-03-20T12:53:00",
+    "event_type": "view_product",
+    "product_id": "P037",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00285",
+    "client_id": "C0039",
+    "event_time": "2026-03-06T18:59:00",
+    "event_type": "checkout",
+    "product_id": "P013",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00286",
+    "client_id": "C0078",
+    "event_time": "2026-03-03T22:40:00",
+    "event_type": "search",
+    "product_id": "P034",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00287",
+    "client_id": "C0005",
+    "event_time": "2026-03-20T03:08:00",
+    "event_type": "add_to_cart",
+    "product_id": "P053",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00288",
+    "client_id": "C0064",
+    "event_time": "2026-01-03T14:00:00",
+    "event_type": "checkout",
+    "product_id": "P028",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00289",
+    "client_id": "C0031",
+    "event_time": "2026-02-20T03:58:00",
+    "event_type": "add_to_cart",
+    "product_id": "P057",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00290",
+    "client_id": "C0036",
+    "event_time": "2026-01-29T15:53:00",
+    "event_type": "view_product",
+    "product_id": "P013",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00291",
+    "client_id": "C0079",
+    "event_time": "2026-03-01T14:54:00",
+    "event_type": "checkout",
+    "product_id": "P038",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00292",
+    "client_id": "C0064",
+    "event_time": "2026-03-07T18:57:00",
+    "event_type": "add_to_cart",
+    "product_id": "P052",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00293",
+    "client_id": "C0016",
+    "event_time": "2026-01-25T01:49:00",
+    "event_type": "checkout",
+    "product_id": "P044",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00294",
+    "client_id": "C0036",
+    "event_time": "2026-01-30T15:50:00",
+    "event_type": "checkout",
+    "product_id": "P055",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00295",
+    "client_id": "C0050",
+    "event_time": "2026-01-16T11:22:00",
+    "event_type": "checkout",
+    "product_id": "P043",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00296",
+    "client_id": "C0066",
+    "event_time": "2026-02-01T05:03:00",
+    "event_type": "checkout",
+    "product_id": "P009",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00297",
+    "client_id": "C0072",
+    "event_time": "2026-02-22T20:11:00",
+    "event_type": "view_product",
+    "product_id": "P027",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00298",
+    "client_id": "C0031",
+    "event_time": "2026-02-19T19:03:00",
+    "event_type": "checkout",
+    "product_id": "P012",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00299",
+    "client_id": "C0082",
+    "event_time": "2026-03-28T13:14:00",
+    "event_type": "add_to_cart",
+    "product_id": "P012",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00300",
+    "client_id": "C0012",
+    "event_time": "2026-02-20T00:00:00",
+    "event_type": "add_to_cart",
+    "product_id": "P044",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00301",
+    "client_id": "C0007",
+    "event_time": "2026-03-26T14:16:00",
+    "event_type": "add_to_cart",
+    "product_id": "P041",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00302",
+    "client_id": "C0066",
+    "event_time": "2026-02-20T10:36:00",
+    "event_type": "search",
+    "product_id": "P012",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00303",
+    "client_id": "C0049",
+    "event_time": "2026-03-07T21:51:00",
+    "event_type": "add_to_cart",
+    "product_id": "P026",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00304",
+    "client_id": "C0066",
+    "event_time": "2026-03-25T01:57:00",
+    "event_type": "add_to_cart",
+    "product_id": "P059",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00305",
+    "client_id": "C0057",
+    "event_time": "2026-03-26T23:06:00",
+    "event_type": "view_product",
+    "product_id": "P001",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00306",
+    "client_id": "C0099",
+    "event_time": "2026-01-13T21:16:00",
+    "event_type": "checkout",
+    "product_id": "P001",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00307",
+    "client_id": "C0069",
+    "event_time": "2026-02-10T08:12:00",
+    "event_type": "add_to_cart",
+    "product_id": "P052",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00308",
+    "client_id": "C0023",
+    "event_time": "2026-02-02T15:54:00",
+    "event_type": "add_to_cart",
+    "product_id": "P022",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00309",
+    "client_id": "C0095",
+    "event_time": "2026-02-13T05:27:00",
+    "event_type": "checkout",
+    "product_id": "P032",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00310",
+    "client_id": "C0095",
+    "event_time": "2026-01-14T19:18:00",
+    "event_type": "checkout",
+    "product_id": "P002",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00311",
+    "client_id": "C0098",
+    "event_time": "2026-03-22T10:43:00",
+    "event_type": "view_product",
+    "product_id": "P008",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00312",
+    "client_id": "C0027",
+    "event_time": "2026-03-13T07:19:00",
+    "event_type": "add_to_cart",
+    "product_id": "P001",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00313",
+    "client_id": "C0029",
+    "event_time": "2026-03-05T14:07:00",
+    "event_type": "search",
+    "product_id": "P017",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00314",
+    "client_id": "C0074",
+    "event_time": "2026-03-26T02:43:00",
+    "event_type": "view_product",
+    "product_id": "P038",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00315",
+    "client_id": "C0001",
+    "event_time": "2026-01-21T18:18:00",
+    "event_type": "add_to_cart",
+    "product_id": "P047",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00316",
+    "client_id": "C0056",
+    "event_time": "2026-03-29T07:14:00",
+    "event_type": "search",
+    "product_id": "P059",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00317",
+    "client_id": "C0032",
+    "event_time": "2026-02-05T13:22:00",
+    "event_type": "add_to_cart",
+    "product_id": "P042",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00318",
+    "client_id": "C0063",
+    "event_time": "2026-03-28T06:58:00",
+    "event_type": "search",
+    "product_id": "P014",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00319",
+    "client_id": "C0029",
+    "event_time": "2026-03-16T16:25:00",
+    "event_type": "add_to_cart",
+    "product_id": "P050",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00320",
+    "client_id": "C0023",
+    "event_time": "2026-01-26T14:52:00",
+    "event_type": "checkout",
+    "product_id": "P001",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00321",
+    "client_id": "C0099",
+    "event_time": "2026-01-20T15:37:00",
+    "event_type": "view_product",
+    "product_id": "P021",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00322",
+    "client_id": "C0009",
+    "event_time": "2026-02-25T21:51:00",
+    "event_type": "search",
+    "product_id": "P034",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00323",
+    "client_id": "C0006",
+    "event_time": "2026-01-31T19:57:00",
+    "event_type": "checkout",
+    "product_id": "P046",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00324",
+    "client_id": "C0049",
+    "event_time": "2026-03-28T08:26:00",
+    "event_type": "view_product",
+    "product_id": "P051",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00325",
+    "client_id": "C0023",
+    "event_time": "2026-02-09T08:50:00",
+    "event_type": "search",
+    "product_id": "P056",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00326",
+    "client_id": "C0099",
+    "event_time": "2026-01-01T04:01:00",
+    "event_type": "add_to_cart",
+    "product_id": "P054",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00327",
+    "client_id": "C0011",
+    "event_time": "2026-01-01T00:17:00",
+    "event_type": "view_product",
+    "product_id": "P038",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00328",
+    "client_id": "C0078",
+    "event_time": "2026-02-12T21:23:00",
+    "event_type": "view_product",
+    "product_id": "P004",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00329",
+    "client_id": "C0097",
+    "event_time": "2026-01-10T14:50:00",
+    "event_type": "add_to_cart",
+    "product_id": "P037",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00330",
+    "client_id": "C0026",
+    "event_time": "2026-03-20T21:47:00",
+    "event_type": "view_product",
+    "product_id": "P028",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00331",
+    "client_id": "C0082",
+    "event_time": "2026-01-10T22:59:00",
+    "event_type": "search",
+    "product_id": "P037",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00332",
+    "client_id": "C0062",
+    "event_time": "2026-02-02T20:10:00",
+    "event_type": "search",
+    "product_id": "P005",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00333",
+    "client_id": "C0058",
+    "event_time": "2026-02-26T20:03:00",
+    "event_type": "view_product",
+    "product_id": "P041",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00334",
+    "client_id": "C0043",
+    "event_time": "2026-01-25T15:33:00",
+    "event_type": "view_product",
+    "product_id": "P028",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00335",
+    "client_id": "C0048",
+    "event_time": "2026-03-27T21:04:00",
+    "event_type": "add_to_cart",
+    "product_id": "P006",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00336",
+    "client_id": "C0005",
+    "event_time": "2026-01-30T10:31:00",
+    "event_type": "checkout",
+    "product_id": "P044",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00337",
+    "client_id": "C0039",
+    "event_time": "2026-03-12T00:58:00",
+    "event_type": "search",
+    "product_id": "P046",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00338",
+    "client_id": "C0058",
+    "event_time": "2026-01-08T09:15:00",
+    "event_type": "search",
+    "product_id": "P023",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00339",
+    "client_id": "C0057",
+    "event_time": "2026-03-07T15:59:00",
+    "event_type": "add_to_cart",
+    "product_id": "P041",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00340",
+    "client_id": "C0079",
+    "event_time": "2026-03-09T14:20:00",
+    "event_type": "view_product",
+    "product_id": "P004",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00341",
+    "client_id": "C0088",
+    "event_time": "2026-01-04T08:18:00",
+    "event_type": "view_product",
+    "product_id": "P019",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00342",
+    "client_id": "C0069",
+    "event_time": "2026-01-02T21:23:00",
+    "event_type": "view_product",
+    "product_id": "P018",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00343",
+    "client_id": "C0060",
+    "event_time": "2026-01-02T20:17:00",
+    "event_type": "checkout",
+    "product_id": "P028",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00344",
+    "client_id": "C0073",
+    "event_time": "2026-02-05T02:57:00",
+    "event_type": "search",
+    "product_id": "P028",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00345",
+    "client_id": "C0005",
+    "event_time": "2026-01-14T04:03:00",
+    "event_type": "add_to_cart",
+    "product_id": "P044",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00346",
+    "client_id": "C0047",
+    "event_time": "2026-02-14T00:36:00",
+    "event_type": "add_to_cart",
+    "product_id": "P027",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00347",
+    "client_id": "C0005",
+    "event_time": "2026-03-24T15:13:00",
+    "event_type": "add_to_cart",
+    "product_id": "P018",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00348",
+    "client_id": "C0008",
+    "event_time": "2026-02-28T05:35:00",
+    "event_type": "checkout",
+    "product_id": "P028",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00349",
+    "client_id": "C0094",
+    "event_time": "2026-03-23T12:31:00",
+    "event_type": "view_product",
+    "product_id": "P055",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00350",
+    "client_id": "C0039",
+    "event_time": "2026-03-06T13:12:00",
+    "event_type": "view_product",
+    "product_id": "P004",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00351",
+    "client_id": "C0083",
+    "event_time": "2026-01-02T13:47:00",
+    "event_type": "checkout",
+    "product_id": "P011",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00352",
+    "client_id": "C0093",
+    "event_time": "2026-03-06T15:50:00",
+    "event_type": "add_to_cart",
+    "product_id": "P027",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00353",
+    "client_id": "C0071",
+    "event_time": "2026-02-10T12:20:00",
+    "event_type": "view_product",
+    "product_id": "P045",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00354",
+    "client_id": "C0004",
+    "event_time": "2026-02-13T05:10:00",
+    "event_type": "search",
+    "product_id": "P038",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00355",
+    "client_id": "C0096",
+    "event_time": "2026-03-09T22:41:00",
+    "event_type": "add_to_cart",
+    "product_id": "P007",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00356",
+    "client_id": "C0027",
+    "event_time": "2026-02-18T18:11:00",
+    "event_type": "checkout",
+    "product_id": "P052",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00357",
+    "client_id": "C0051",
+    "event_time": "2026-01-12T19:04:00",
+    "event_type": "search",
+    "product_id": "P051",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00358",
+    "client_id": "C0064",
+    "event_time": "2026-01-02T18:37:00",
+    "event_type": "search",
+    "product_id": "P035",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00359",
+    "client_id": "C0074",
+    "event_time": "2026-01-02T08:41:00",
+    "event_type": "view_product",
+    "product_id": "P013",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00360",
+    "client_id": "C0049",
+    "event_time": "2026-02-25T10:02:00",
+    "event_type": "add_to_cart",
+    "product_id": "P020",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00361",
+    "client_id": "C0064",
+    "event_time": "2026-03-28T02:27:00",
+    "event_type": "view_product",
+    "product_id": "P029",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00362",
+    "client_id": "C0058",
+    "event_time": "2026-02-04T18:43:00",
+    "event_type": "view_product",
+    "product_id": "P032",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00363",
+    "client_id": "C0075",
+    "event_time": "2026-02-23T00:15:00",
+    "event_type": "view_product",
+    "product_id": "P050",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00364",
+    "client_id": "C0029",
+    "event_time": "2026-03-27T10:30:00",
+    "event_type": "view_product",
+    "product_id": "P026",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00365",
+    "client_id": "C0038",
+    "event_time": "2026-03-14T03:52:00",
+    "event_type": "checkout",
+    "product_id": "P039",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00366",
+    "client_id": "C0030",
+    "event_time": "2026-02-26T12:56:00",
+    "event_type": "view_product",
+    "product_id": "P017",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00367",
+    "client_id": "C0094",
+    "event_time": "2026-03-19T13:40:00",
+    "event_type": "search",
+    "product_id": "P027",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00368",
+    "client_id": "C0029",
+    "event_time": "2026-03-28T18:30:00",
+    "event_type": "view_product",
+    "product_id": "P012",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00369",
+    "client_id": "C0048",
+    "event_time": "2026-03-27T07:24:00",
+    "event_type": "search",
+    "product_id": "P053",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00370",
+    "client_id": "C0005",
+    "event_time": "2026-02-04T13:19:00",
+    "event_type": "add_to_cart",
+    "product_id": "P018",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00371",
+    "client_id": "C0078",
+    "event_time": "2026-01-11T08:35:00",
+    "event_type": "add_to_cart",
+    "product_id": "P012",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00372",
+    "client_id": "C0100",
+    "event_time": "2026-01-20T05:23:00",
+    "event_type": "add_to_cart",
+    "product_id": "P013",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00373",
+    "client_id": "C0040",
+    "event_time": "2026-02-23T13:02:00",
+    "event_type": "add_to_cart",
+    "product_id": "P025",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00374",
+    "client_id": "C0040",
+    "event_time": "2026-01-22T13:12:00",
+    "event_type": "search",
+    "product_id": "P004",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00375",
+    "client_id": "C0018",
+    "event_time": "2026-01-29T13:39:00",
+    "event_type": "search",
+    "product_id": "P015",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00376",
+    "client_id": "C0090",
+    "event_time": "2026-02-13T21:43:00",
+    "event_type": "search",
+    "product_id": "P030",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00377",
+    "client_id": "C0021",
+    "event_time": "2026-02-24T11:34:00",
+    "event_type": "view_product",
+    "product_id": "P003",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00378",
+    "client_id": "C0099",
+    "event_time": "2026-02-17T05:03:00",
+    "event_type": "add_to_cart",
+    "product_id": "P013",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00379",
+    "client_id": "C0025",
+    "event_time": "2026-03-30T05:31:00",
+    "event_type": "add_to_cart",
+    "product_id": "P039",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00380",
+    "client_id": "C0071",
+    "event_time": "2026-02-19T08:18:00",
+    "event_type": "add_to_cart",
+    "product_id": "P038",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00381",
+    "client_id": "C0048",
+    "event_time": "2026-01-14T02:32:00",
+    "event_type": "checkout",
+    "product_id": "P054",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00382",
+    "client_id": "C0036",
+    "event_time": "2026-01-24T05:25:00",
+    "event_type": "checkout",
+    "product_id": "P050",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00383",
+    "client_id": "C0042",
+    "event_time": "2026-01-06T05:59:00",
+    "event_type": "add_to_cart",
+    "product_id": "P040",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00384",
+    "client_id": "C0016",
+    "event_time": "2026-01-23T03:30:00",
+    "event_type": "checkout",
+    "product_id": "P026",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00385",
+    "client_id": "C0024",
+    "event_time": "2026-02-08T08:58:00",
+    "event_type": "view_product",
+    "product_id": "P040",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00386",
+    "client_id": "C0028",
+    "event_time": "2026-02-07T06:01:00",
+    "event_type": "add_to_cart",
+    "product_id": "P004",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00387",
+    "client_id": "C0051",
+    "event_time": "2026-03-18T11:49:00",
+    "event_type": "view_product",
+    "product_id": "P009",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00388",
+    "client_id": "C0067",
+    "event_time": "2026-03-30T11:55:00",
+    "event_type": "checkout",
+    "product_id": "P009",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00389",
+    "client_id": "C0089",
+    "event_time": "2026-03-29T13:27:00",
+    "event_type": "search",
+    "product_id": "P010",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00390",
+    "client_id": "C0004",
+    "event_time": "2026-01-09T14:09:00",
+    "event_type": "search",
+    "product_id": "P010",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00391",
+    "client_id": "C0040",
+    "event_time": "2026-01-14T17:51:00",
+    "event_type": "checkout",
+    "product_id": "P057",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00392",
+    "client_id": "C0048",
+    "event_time": "2026-01-16T06:56:00",
+    "event_type": "view_product",
+    "product_id": "P016",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00393",
+    "client_id": "C0077",
+    "event_time": "2026-01-27T03:42:00",
+    "event_type": "checkout",
+    "product_id": "P038",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00394",
+    "client_id": "C0029",
+    "event_time": "2026-01-16T05:07:00",
+    "event_type": "search",
+    "product_id": "P009",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00395",
+    "client_id": "C0076",
+    "event_time": "2026-02-15T05:47:00",
+    "event_type": "search",
+    "product_id": "P049",
+    "campaign": "Organic"
+  },
+  {
+    "event_id": "EV00396",
+    "client_id": "C0041",
+    "event_time": "2026-02-28T03:22:00",
+    "event_type": "add_to_cart",
+    "product_id": "P056",
+    "campaign": "Spring"
+  },
+  {
+    "event_id": "EV00397",
+    "client_id": "C0050",
+    "event_time": "2026-01-01T12:56:00",
+    "event_type": "search",
+    "product_id": "P056",
+    "campaign": null
+  },
+  {
+    "event_id": "EV00398",
+    "client_id": "C0088",
+    "event_time": "2026-02-20T04:44:00",
+    "event_type": "add_to_cart",
+    "product_id": "P003",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00399",
+    "client_id": "C0017",
+    "event_time": "2026-01-24T17:56:00",
+    "event_type": "add_to_cart",
+    "product_id": "P009",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV00400",
+    "client_id": "C0011",
+    "event_time": "2026-01-09T23:03:00",
+    "event_type": "search",
+    "product_id": "P040",
+    "campaign": "Winter"
+  },
+  {
+    "event_id": "EV99999",
+    "client_id": "C0033",
+    "event_time": "2026-02-01T00:54:00",
+    "event_type": "search",
+    "product_id": "P020",
+    "campaign": "Spring"
+  }
+]

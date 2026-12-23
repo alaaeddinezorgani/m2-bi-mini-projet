@@ -1,0 +1,14 @@
+# Python virtual environment & caches
+solution/.venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Redundant raw archive (already extracted in "Mini Projet_M2-IA-BI/")
+Mini Projet_M2-IA-BI.rar
+
+# OS / Office temp files
+.DS_Store
+Thumbs.db
+~$*

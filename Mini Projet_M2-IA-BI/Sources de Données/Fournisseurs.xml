@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<fournisseurs>
+  <fournisseur id="F001">
+    <nom>Fournisseur_001</nom>
+    <ville>Oran</ville>
+  </fournisseur>
+  <fournisseur id="F002">
+    <nom>Fournisseur_002</nom>
+    <ville>Alger</ville>
+  </fournisseur>
+  <fournisseur id="F003">
+    <nom>Fournisseur_003</nom>
+    <ville>Oran</ville>
+  </fournisseur>
+  <fournisseur id="F004">
+    <nom>Fournisseur_004</nom>
+    <ville>Setif</ville>
+  </fournisseur>
+  <fournisseur id="F005">
+    <nom>Fournisseur_005</nom>
+    <ville>Setif</ville>
+  </fournisseur>
+  <fournisseur id="F006">
+    <nom>Fournisseur_006</nom>
+    <ville>Oran</ville>
+  </fournisseur>
+  <fournisseur id="F007">
+    <nom>Fournisseur_007</nom>
+    <ville>Oran</ville>
+  </fournisseur>
+  <fournisseur id="F008">
+    <nom>Fournisseur_008</nom>
+    <ville>Setif</ville>
+  </fournisseur>
+  <fournisseur id="F009">
+    <nom>Fournisseur_009</nom>
+    <ville>Oran</ville>
+  </fournisseur>
+  <fournisseur id="F010">
+    <nom>Fournisseur_010</nom>
+    <ville>Alger</ville>
+  </fournisseur>
+  <fournisseur id="F011">
+    <nom>Fournisseur_011</nom>
+    <ville>Alger</ville>
+  </fournisseur>
+  <fournisseur id="F012">
+    <nom>Fournisseur_012</nom>
+    <ville>Oran</ville>
+  </fournisseur>
+  <fournisseur id="F013">
+    <nom>Fournisseur_013</nom>
+    <ville>Oran</ville>
+  </fournisseur>
+  <fournisseur id="F014">
+    <nom>Fournisseur_014</nom>
+    <ville>Alger</ville>
+  </fournisseur>
+  <fournisseur id="F015">
+    <nom>Fournisseur_015</nom>
+    <ville>Oran</ville>
+  </fournisseur>
+</fournisseurs>

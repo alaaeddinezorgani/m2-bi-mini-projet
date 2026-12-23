@@ -1,0 +1,9 @@
+id_magasin,nom_magasin,region
+M01,Alger Centre,Centre
+M02,Blida,Centre
+M03,Oran,Ouest
+M04,Constantine,Est
+M05,Tizi Ouzou,Centre
+M06,Setif,Est
+M07,Bejaia,Est
+M08,Annaba,Est

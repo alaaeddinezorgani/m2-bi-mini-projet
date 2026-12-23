@@ -1,0 +1,15 @@
+Etape,Source,Operation,Lignes_entree,Lignes_sortie,Delta,Detail
+1,Magasins.csv,Nettoyage & contrôle unicité,8,8,0,Aucune anomalie métier ; UTF-8 BOM retiré.
+2,Produits.csv,Nettoyage & indicateur marge,60,60,0,24 alertes PV < PA signalées.
+3,Objectifs_Commerciaux.xlsx (Remises),"Validation taux de remise [0,1]",3,3,0,Accessoires=120% neutralisé à 0%.
+4,MySQL Clients,Déduplication & standardisation,101,100,-1,"Doublon C0020 retiré, email C0005 imputé, sexe/ville normalisés (+ membre INCONNU)."
+5,Fournisseurs.xml,Extraction XML & contrôle,15,15,0,15 fournisseurs uniques et valides.
+6,Objectifs_Commerciaux.xlsx (Commerciaux),Déduplication & FK magasin,13,11,-2,"COM02 dédoublonné, COM04 (M99) mis en quarantaine."
+7,MySQL Commandes,Standardisation statut & contrôle FK,250,250,0,CMD0040 normalisée ('Annulée') ; CMD0020 (C9999) tracée en quarantaine & mappée 'INCONNU'.
+8,MySQL Details_Commandes → fact_ventes,Dédup + FK + recalc brut/net + jointure Commandes/Remises,504,501,-3,"L99999 supprimée, L00019 (P999) & L00006 (q=-2) en quarantaine, L00013 PU imputé, L00026 recalculée. Statut Payée/En attente/Annulée conservé avec flags explicites."
+9,Objectifs_Commerciaux.xlsx (Objectifs_Mensuels),Dédup + contrôle FK magasin + NULL,25,22,-3,"Doublon (2026-01, M01) retiré ; M-04 & M03 NULL mis en quarantaine (22 objectifs valides / 24 attendus)."
+10,Mouvements_Stock.csv,Dédup + trim + dates + FK + signe,251,247,-4,"STK0026 dédoublonné, STK0016 normalisé, STK0009 (P999), STK0021 (31/02/2026) et STK0003 (q=-5) mis en quarantaine."
+11,Paiements.json,Dédup + trim + dates + FK + réconciliation,222,217,-5,"5 paiements rejetés/quarantaine (PAY_DUP, PAY_EXTRA, PAY0008, PAY0006, PAY0003), 44 incohérences statut signalées."
+12,Interactions_Web.json,Normalisation + NULL campaign + dates + FK,401,399,-2,"EV00013 normalisé, 99 campaigns imputées, EV00009 & EV00004 mis en quarantaine."
+13,Livraisons.xml,Parsing XML + FK + contrôle quantités,105,103,-2,LIV009_04 (P999) et LIV002_07 (q=-35) mis en quarantaine.
+14,Logs_Transactions.txt,Parsing pipe + dédup + dates + FK,350,347,-3,"1 doublon exact supprimé, 1 statut normalisé, 2 lignes rejetées (date 2026-02-31, CMD9999)."

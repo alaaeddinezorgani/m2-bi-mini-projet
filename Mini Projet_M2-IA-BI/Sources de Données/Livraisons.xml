@@ -1,0 +1,528 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<livraisons>
+  <livraison id="LIV001_01" id_fournisseur="F001" date="2026-01-13">
+    <produit>P038</produit>
+    <quantite>5</quantite>
+    <delai_jours>14</delai_jours>
+  </livraison>
+  <livraison id="LIV001_02" id_fournisseur="F001" date="2026-02-27">
+    <produit>P009</produit>
+    <quantite>25</quantite>
+    <delai_jours>14</delai_jours>
+  </livraison>
+  <livraison id="LIV001_03" id_fournisseur="F001" date="2026-02-08">
+    <produit>P039</produit>
+    <quantite>32</quantite>
+    <delai_jours>14</delai_jours>
+  </livraison>
+  <livraison id="LIV001_04" id_fournisseur="F001" date="2026-03-04">
+    <produit>P030</produit>
+    <quantite>41</quantite>
+    <delai_jours>10</delai_jours>
+  </livraison>
+  <livraison id="LIV001_05" id_fournisseur="F001" date="2026-03-18">
+    <produit>P011</produit>
+    <quantite>18</quantite>
+    <delai_jours>5</delai_jours>
+  </livraison>
+  <livraison id="LIV001_06" id_fournisseur="F001" date="2026-01-22">
+    <produit>P019</produit>
+    <quantite>90</quantite>
+    <delai_jours>15</delai_jours>
+  </livraison>
+  <livraison id="LIV001_07" id_fournisseur="F001" date="2026-01-27">
+    <produit>P014</produit>
+    <quantite>56</quantite>
+    <delai_jours>11</delai_jours>
+  </livraison>
+  <livraison id="LIV002_01" id_fournisseur="F002" date="2026-02-19">
+    <produit>P030</produit>
+    <quantite>66</quantite>
+    <delai_jours>4</delai_jours>
+  </livraison>
+  <livraison id="LIV002_02" id_fournisseur="F002" date="2026-03-22">
+    <produit>P022</produit>
+    <quantite>79</quantite>
+    <delai_jours>11</delai_jours>
+  </livraison>
+  <livraison id="LIV002_03" id_fournisseur="F002" date="2026-02-23">
+    <produit>P036</produit>
+    <quantite>97</quantite>
+    <delai_jours>5</delai_jours>
+  </livraison>
+  <livraison id="LIV002_04" id_fournisseur="F002" date="2026-02-27">
+    <produit>P005</produit>
+    <quantite>36</quantite>
+    <delai_jours>4</delai_jours>
+  </livraison>
+  <livraison id="LIV002_05" id_fournisseur="F002" date="2026-02-05">
+    <produit>P041</produit>
+    <quantite>17</quantite>
+    <delai_jours>11</delai_jours>
+  </livraison>
+  <livraison id="LIV002_06" id_fournisseur="F002" date="2026-02-12">
+    <produit>P013</produit>
+    <quantite>64</quantite>
+    <delai_jours>12</delai_jours>
+  </livraison>
+  <livraison id="LIV002_07" id_fournisseur="F002" date="2026-01-10">
+    <produit>P021</produit>
+    <quantite>-35</quantite>
+    <delai_jours>12</delai_jours>
+  </livraison>
+  <livraison id="LIV003_01" id_fournisseur="F003" date="2026-03-18">
+    <produit>P041</produit>
+    <quantite>75</quantite>
+    <delai_jours>14</delai_jours>
+  </livraison>
+  <livraison id="LIV003_02" id_fournisseur="F003" date="2026-01-09">
+    <produit>P048</produit>
+    <quantite>17</quantite>
+    <delai_jours>15</delai_jours>
+  </livraison>
+  <livraison id="LIV003_03" id_fournisseur="F003" date="2026-01-09">
+    <produit>P054</produit>
+    <quantite>30</quantite>
+    <delai_jours>15</delai_jours>
+  </livraison>
+  <livraison id="LIV003_04" id_fournisseur="F003" date="2026-02-11">
+    <produit>P013</produit>
+    <quantite>93</quantite>
+    <delai_jours>14</delai_jours>
+  </livraison>
+  <livraison id="LIV003_05" id_fournisseur="F003" date="2026-02-04">
+    <produit>P059</produit>
+    <quantite>84</quantite>
+    <delai_jours>11</delai_jours>
+  </livraison>
+  <livraison id="LIV003_06" id_fournisseur="F003" date="2026-02-08">
+    <produit>P032</produit>
+    <quantite>79</quantite>
+    <delai_jours>10</delai_jours>
+  </livraison>
+  <livraison id="LIV003_07" id_fournisseur="F003" date="2026-02-24">
+    <produit>P018</produit>
+    <quantite>26</quantite>
+    <delai_jours>7</delai_jours>
+  </livraison>
+  <livraison id="LIV004_01" id_fournisseur="F004" date="2026-03-13">
+    <produit>P051</produit>
+    <quantite>52</quantite>
+    <delai_jours>5</delai_jours>
+  </livraison>
+  <livraison id="LIV004_02" id_fournisseur="F004" date="2026-03-06">
+    <produit>P003</produit>
+    <quantite>49</quantite>
+    <delai_jours>4</delai_jours>
+  </livraison>
+  <livraison id="LIV004_03" id_fournisseur="F004" date="2026-01-20">
+    <produit>P060</produit>
+    <quantite>45</quantite>
+    <delai_jours>12</delai_jours>
+  </livraison>
+  <livraison id="LIV004_04" id_fournisseur="F004" date="2026-03-04">
+    <produit>P052</produit>
+    <quantite>21</quantite>
+    <delai_jours>4</delai_jours>
+  </livraison>
+  <livraison id="LIV004_05" id_fournisseur="F004" date="2026-02-08">
+    <produit>P023</produit>
+    <quantite>96</quantite>
+    <delai_jours>15</delai_jours>
+  </livraison>
+  <livraison id="LIV004_06" id_fournisseur="F004" date="2026-03-15">
+    <produit>P007</produit>
+    <quantite>53</quantite>
+    <delai_jours>14</delai_jours>
+  </livraison>
+  <livraison id="LIV004_07" id_fournisseur="F004" date="2026-02-23">
+    <produit>P029</produit>
+    <quantite>100</quantite>
+    <delai_jours>15</delai_jours>
+  </livraison>
+  <livraison id="LIV005_01" id_fournisseur="F005" date="2026-03-07">
+    <produit>P044</produit>
+    <quantite>92</quantite>
+    <delai_jours>14</delai_jours>
+  </livraison>
+  <livraison id="LIV005_02" id_fournisseur="F005" date="2026-03-13">
+    <produit>P012</produit>
+    <quantite>58</quantite>
+    <delai_jours>14</delai_jours>
+  </livraison>
+  <livraison id="LIV005_03" id_fournisseur="F005" date="2026-03-01">
+    <produit>P054</produit>
+    <quantite>80</quantite>
+    <delai_jours>9</delai_jours>
+  </livraison>
+  <livraison id="LIV005_04" id_fournisseur="F005" date="2026-02-18">
+    <produit>P026</produit>
+    <quantite>6</quantite>
+    <delai_jours>15</delai_jours>
+  </livraison>
+  <livraison id="LIV005_05" id_fournisseur="F005" date="2026-02-06">
+    <produit>P020</produit>
+    <quantite>73</quantite>
+    <delai_jours>5</delai_jours>
+  </livraison>
+  <livraison id="LIV005_06" id_fournisseur="F005" date="2026-03-26">
+    <produit>P058</produit>
+    <quantite>69</quantite>
+    <delai_jours>2</delai_jours>
+  </livraison>
+  <livraison id="LIV005_07" id_fournisseur="F005" date="2026-01-25">
+    <produit>P043</produit>
+    <quantite>50</quantite>
+    <delai_jours>12</delai_jours>
+  </livraison>
+  <livraison id="LIV006_01" id_fournisseur="F006" date="2026-01-07">
+    <produit>P015</produit>
+    <quantite>72</quantite>
+    <delai_jours>12</delai_jours>
+  </livraison>
+  <livraison id="LIV006_02" id_fournisseur="F006" date="2026-02-15">
+    <produit>P046</produit>
+    <quantite>93</quantite>
+    <delai_jours>15</delai_jours>
+  </livraison>
+  <livraison id="LIV006_03" id_fournisseur="F006" date="2026-01-27">
+    <produit>P024</produit>
+    <quantite>99</quantite>
+    <delai_jours>7</delai_jours>
+  </livraison>
+  <livraison id="LIV006_04" id_fournisseur="F006" date="2026-01-08">
+    <produit>P049</produit>
+    <quantite>82</quantite>
+    <delai_jours>13</delai_jours>
+  </livraison>
+  <livraison id="LIV006_05" id_fournisseur="F006" date="2026-01-24">
+    <produit>P014</produit>
+    <quantite>70</quantite>
+    <delai_jours>11</delai_jours>
+  </livraison>
+  <livraison id="LIV006_06" id_fournisseur="F006" date="2026-03-18">
+    <produit>P054</produit>
+    <quantite>50</quantite>
+    <delai_jours>3</delai_jours>
+  </livraison>
+  <livraison id="LIV006_07" id_fournisseur="F006" date="2026-02-07">
+    <produit>P040</produit>
+    <quantite>99</quantite>
+    <delai_jours>7</delai_jours>
+  </livraison>
+  <livraison id="LIV007_01" id_fournisseur="F007" date="2026-01-01">
+    <produit>P031</produit>
+    <quantite>65</quantite>
+    <delai_jours>13</delai_jours>
+  </livraison>
+  <livraison id="LIV007_02" id_fournisseur="F007" date="2026-02-08">
+    <produit>P013</produit>
+    <quantite>95</quantite>
+    <delai_jours>12</delai_jours>
+  </livraison>
+  <livraison id="LIV007_03" id_fournisseur="F007" date="2026-01-17">
+    <produit>P022</produit>
+    <quantite>82</quantite>
+    <delai_jours>5</delai_jours>
+  </livraison>
+  <livraison id="LIV007_04" id_fournisseur="F007" date="2026-01-26">
+    <produit>P060</produit>
+    <quantite>9</quantite>
+    <delai_jours>5</delai_jours>
+  </livraison>
+  <livraison id="LIV007_05" id_fournisseur="F007" date="2026-02-26">
+    <produit>P053</produit>
+    <quantite>39</quantite>
+    <delai_jours>11</delai_jours>
+  </livraison>
+  <livraison id="LIV007_06" id_fournisseur="F007" date="2026-03-14">
+    <produit>P052</produit>
+    <quantite>28</quantite>
+    <delai_jours>8</delai_jours>
+  </livraison>
+  <livraison id="LIV007_07" id_fournisseur="F007" date="2026-02-08">
+    <produit>P018</produit>
+    <quantite>75</quantite>
+    <delai_jours>13</delai_jours>
+  </livraison>
+  <livraison id="LIV008_01" id_fournisseur="F008" date="2026-01-11">
+    <produit>P004</produit>
+    <quantite>16</quantite>
+    <delai_jours>15</delai_jours>
+  </livraison>
+  <livraison id="LIV008_02" id_fournisseur="F008" date="2026-03-12">
+    <produit>P006</produit>
+    <quantite>13</quantite>
+    <delai_jours>2</delai_jours>
+  </livraison>
+  <livraison id="LIV008_03" id_fournisseur="F008" date="2026-02-22">
+    <produit>P034</produit>
+    <quantite>79</quantite>
+    <delai_jours>8</delai_jours>
+  </livraison>
+  <livraison id="LIV008_04" id_fournisseur="F008" date="2026-03-19">
+    <produit>P029</produit>
+    <quantite>20</quantite>
+    <delai_jours>14</delai_jours>
+  </livraison>
+  <livraison id="LIV008_05" id_fournisseur="F008" date="2026-02-18">
+    <produit>P007</produit>
+    <quantite>45</quantite>
+    <delai_jours>10</delai_jours>
+  </livraison>
+  <livraison id="LIV008_06" id_fournisseur="F008" date="2026-03-27">
+    <produit>P055</produit>
+    <quantite>15</quantite>
+    <delai_jours>11</delai_jours>
+  </livraison>
+  <livraison id="LIV008_07" id_fournisseur="F008" date="2026-01-11">
+    <produit>P055</produit>
+    <quantite>91</quantite>
+    <delai_jours>9</delai_jours>
+  </livraison>
+  <livraison id="LIV009_01" id_fournisseur="F009" date="2026-01-27">
+    <produit>P012</produit>
+    <quantite>97</quantite>
+    <delai_jours>5</delai_jours>
+  </livraison>
+  <livraison id="LIV009_02" id_fournisseur="F009" date="2026-01-14">
+    <produit>P051</produit>
+    <quantite>31</quantite>
+    <delai_jours>7</delai_jours>
+  </livraison>
+  <livraison id="LIV009_03" id_fournisseur="F009" date="2026-02-21">
+    <produit>P057</produit>
+    <quantite>94</quantite>
+    <delai_jours>3</delai_jours>
+  </livraison>
+  <livraison id="LIV009_04" id_fournisseur="F009" date="2026-03-24">
+    <produit>P999</produit>
+    <quantite>20</quantite>
+    <delai_jours>5</delai_jours>
+  </livraison>
+  <livraison id="LIV009_05" id_fournisseur="F009" date="2026-01-04">
+    <produit>P056</produit>
+    <quantite>16</quantite>
+    <delai_jours>3</delai_jours>
+  </livraison>
+  <livraison id="LIV009_06" id_fournisseur="F009" date="2026-01-24">
+    <produit>P058</produit>
+    <quantite>66</quantite>
+    <delai_jours>9</delai_jours>
+  </livraison>
+  <livraison id="LIV009_07" id_fournisseur="F009" date="2026-03-13">
+    <produit>P013</produit>
+    <quantite>34</quantite>
+    <delai_jours>2</delai_jours>
+  </livraison>
+  <livraison id="LIV010_01" id_fournisseur="F010" date="2026-02-17">
+    <produit>P031</produit>
+    <quantite>56</quantite>
+    <delai_jours>4</delai_jours>
+  </livraison>
+  <livraison id="LIV010_02" id_fournisseur="F010" date="2026-03-16">
+    <produit>P045</produit>
+    <quantite>22</quantite>
+    <delai_jours>14</delai_jours>
+  </livraison>
+  <livraison id="LIV010_03" id_fournisseur="F010" date="2026-01-16">
+    <produit>P002</produit>
+    <quantite>91</quantite>
+    <delai_jours>13</delai_jours>
+  </livraison>
+  <livraison id="LIV010_04" id_fournisseur="F010" date="2026-02-02">
+    <produit>P005</produit>
+    <quantite>95</quantite>
+    <delai_jours>11</delai_jours>
+  </livraison>
+  <livraison id="LIV010_05" id_fournisseur="F010" date="2026-01-08">
+    <produit>P009</produit>
+    <quantite>68</quantite>
+    <delai_jours>15</delai_jours>
+  </livraison>
+  <livraison id="LIV010_06" id_fournisseur="F010" date="2026-02-08">
+    <produit>P010</produit>
+    <quantite>93</quantite>
+    <delai_jours>10</delai_jours>
+  </livraison>
+  <livraison id="LIV010_07" id_fournisseur="F010" date="2026-03-05">
+    <produit>P054</produit>
+    <quantite>25</quantite>
+    <delai_jours>13</delai_jours>
+  </livraison>
+  <livraison id="LIV011_01" id_fournisseur="F011" date="2026-02-11">
+    <produit>P043</produit>
+    <quantite>13</quantite>
+    <delai_jours>2</delai_jours>
+  </livraison>
+  <livraison id="LIV011_02" id_fournisseur="F011" date="2026-01-02">
+    <produit>P007</produit>
+    <quantite>9</quantite>
+    <delai_jours>3</delai_jours>
+  </livraison>
+  <livraison id="LIV011_03" id_fournisseur="F011" date="2026-02-04">
+    <produit>P020</produit>
+    <quantite>62</quantite>
+    <delai_jours>12</delai_jours>
+  </livraison>
+  <livraison id="LIV011_04" id_fournisseur="F011" date="2026-03-26">
+    <produit>P049</produit>
+    <quantite>71</quantite>
+    <delai_jours>2</delai_jours>
+  </livraison>
+  <livraison id="LIV011_05" id_fournisseur="F011" date="2026-02-18">
+    <produit>P021</produit>
+    <quantite>32</quantite>
+    <delai_jours>14</delai_jours>
+  </livraison>
+  <livraison id="LIV011_06" id_fournisseur="F011" date="2026-03-18">
+    <produit>P005</produit>
+    <quantite>7</quantite>
+    <delai_jours>9</delai_jours>
+  </livraison>
+  <livraison id="LIV011_07" id_fournisseur="F011" date="2026-01-10">
+    <produit>P026</produit>
+    <quantite>51</quantite>
+    <delai_jours>7</delai_jours>
+  </livraison>
+  <livraison id="LIV012_01" id_fournisseur="F012" date="2026-03-11">
+    <produit>P052</produit>
+    <quantite>26</quantite>
+    <delai_jours>7</delai_jours>
+  </livraison>
+  <livraison id="LIV012_02" id_fournisseur="F012" date="2026-03-11">
+    <produit>P022</produit>
+    <quantite>91</quantite>
+    <delai_jours>11</delai_jours>
+  </livraison>
+  <livraison id="LIV012_03" id_fournisseur="F012" date="2026-03-14">
+    <produit>P033</produit>
+    <quantite>36</quantite>
+    <delai_jours>7</delai_jours>
+  </livraison>
+  <livraison id="LIV012_04" id_fournisseur="F012" date="2026-01-20">
+    <produit>P030</produit>
+    <quantite>50</quantite>
+    <delai_jours>4</delai_jours>
+  </livraison>
+  <livraison id="LIV012_05" id_fournisseur="F012" date="2026-01-19">
+    <produit>P053</produit>
+    <quantite>94</quantite>
+    <delai_jours>11</delai_jours>
+  </livraison>
+  <livraison id="LIV012_06" id_fournisseur="F012" date="2026-01-19">
+    <produit>P021</produit>
+    <quantite>60</quantite>
+    <delai_jours>12</delai_jours>
+  </livraison>
+  <livraison id="LIV012_07" id_fournisseur="F012" date="2026-01-04">
+    <produit>P058</produit>
+    <quantite>81</quantite>
+    <delai_jours>15</delai_jours>
+  </livraison>
+  <livraison id="LIV013_01" id_fournisseur="F013" date="2026-03-18">
+    <produit>P028</produit>
+    <quantite>23</quantite>
+    <delai_jours>7</delai_jours>
+  </livraison>
+  <livraison id="LIV013_02" id_fournisseur="F013" date="2026-03-16">
+    <produit>P030</produit>
+    <quantite>58</quantite>
+    <delai_jours>12</delai_jours>
+  </livraison>
+  <livraison id="LIV013_03" id_fournisseur="F013" date="2026-03-12">
+    <produit>P032</produit>
+    <quantite>56</quantite>
+    <delai_jours>3</delai_jours>
+  </livraison>
+  <livraison id="LIV013_04" id_fournisseur="F013" date="2026-01-13">
+    <produit>P001</produit>
+    <quantite>80</quantite>
+    <delai_jours>15</delai_jours>
+  </livraison>
+  <livraison id="LIV013_05" id_fournisseur="F013" date="2026-01-18">
+    <produit>P032</produit>
+    <quantite>12</quantite>
+    <delai_jours>12</delai_jours>
+  </livraison>
+  <livraison id="LIV013_06" id_fournisseur="F013" date="2026-02-12">
+    <produit>P046</produit>
+    <quantite>45</quantite>
+    <delai_jours>10</delai_jours>
+  </livraison>
+  <livraison id="LIV013_07" id_fournisseur="F013" date="2026-01-08">
+    <produit>P060</produit>
+    <quantite>77</quantite>
+    <delai_jours>7</delai_jours>
+  </livraison>
+  <livraison id="LIV014_01" id_fournisseur="F014" date="2026-02-22">
+    <produit>P016</produit>
+    <quantite>18</quantite>
+    <delai_jours>10</delai_jours>
+  </livraison>
+  <livraison id="LIV014_02" id_fournisseur="F014" date="2026-03-23">
+    <produit>P053</produit>
+    <quantite>72</quantite>
+    <delai_jours>12</delai_jours>
+  </livraison>
+  <livraison id="LIV014_03" id_fournisseur="F014" date="2026-02-01">
+    <produit>P006</produit>
+    <quantite>10</quantite>
+    <delai_jours>9</delai_jours>
+  </livraison>
+  <livraison id="LIV014_04" id_fournisseur="F014" date="2026-01-06">
+    <produit>P056</produit>
+    <quantite>89</quantite>
+    <delai_jours>15</delai_jours>
+  </livraison>
+  <livraison id="LIV014_05" id_fournisseur="F014" date="2026-01-27">
+    <produit>P036</produit>
+    <quantite>28</quantite>
+    <delai_jours>7</delai_jours>
+  </livraison>
+  <livraison id="LIV014_06" id_fournisseur="F014" date="2026-03-22">
+    <produit>P049</produit>
+    <quantite>68</quantite>
+    <delai_jours>11</delai_jours>
+  </livraison>
+  <livraison id="LIV014_07" id_fournisseur="F014" date="2026-02-23">
+    <produit>P043</produit>
+    <quantite>64</quantite>
+    <delai_jours>15</delai_jours>
+  </livraison>
+  <livraison id="LIV015_01" id_fournisseur="F015" date="2026-03-17">
+    <produit>P023</produit>
+    <quantite>87</quantite>
+    <delai_jours>8</delai_jours>
+  </livraison>
+  <livraison id="LIV015_02" id_fournisseur="F015" date="2026-01-12">
+    <produit>P045</produit>
+    <quantite>31</quantite>
+    <delai_jours>8</delai_jours>
+  </livraison>
+  <livraison id="LIV015_03" id_fournisseur="F015" date="2026-01-06">
+    <produit>P003</produit>
+    <quantite>35</quantite>
+    <delai_jours>6</delai_jours>
+  </livraison>
+  <livraison id="LIV015_04" id_fournisseur="F015" date="2026-01-12">
+    <produit>P021</produit>
+    <quantite>19</quantite>
+    <delai_jours>10</delai_jours>
+  </livraison>
+  <livraison id="LIV015_05" id_fournisseur="F015" date="2026-03-11">
+    <produit>P033</produit>
+    <quantite>89</quantite>
+    <delai_jours>5</delai_jours>
+  </livraison>
+  <livraison id="LIV015_06" id_fournisseur="F015" date="2026-01-04">
+    <produit>P051</produit>
+    <quantite>65</quantite>
+    <delai_jours>4</delai_jours>
+  </livraison>
+  <livraison id="LIV015_07" id_fournisseur="F015" date="2026-02-04">
+    <produit>P045</produit>
+    <quantite>73</quantite>
+    <delai_jours>11</delai_jours>
+  </livraison>
+</livraisons>
