@@ -8,6 +8,7 @@ and constellation schema diagram. Also exports to PDF via LibreOffice if availab
 import json
 import os
 import subprocess
+from pathlib import Path
 
 import duckdb
 import pandas as pd
@@ -18,7 +19,7 @@ from docx.oxml import OxmlElement, parse_xml
 from docx.oxml.ns import nsdecls, qn
 from docx.shared import Cm, Inches, Pt, RGBColor
 
-SOL_DIR = "/home/alaaeddine/ws/m2/bi/projet/solution"
+SOL_DIR = str(Path(__file__).resolve().parents[1])
 OUT_DIR = os.path.join(SOL_DIR, "outputs")
 DB_PATH = os.path.join(SOL_DIR, "data", "warehouse.duckdb")
 DOCX_OUT = os.path.join(OUT_DIR, "Rapport_MiniProjet_BI.docx")
@@ -97,6 +98,10 @@ def add_styled_table(doc, headers, rows, col_widths=None, header_hex=NAVY_HEX, f
             run.font.name = "Calibri"
             run.font.color.rgb = RGBColor(0x1E, 0x29, 0x3B)
 
+    for row in table.rows:
+        trPr = row._tr.get_or_add_trPr()
+        trPr.append(OxmlElement("w:cantSplit"))
+
     if col_widths:
         for row in table.rows:
             for j, w in enumerate(col_widths):
@@ -109,6 +114,7 @@ def add_styled_table(doc, headers, rows, col_widths=None, header_hex=NAVY_HEX, f
 def add_callout(doc, title, body, bg_hex=INFO_BG, border_hex=BLUE_HEX):
     tbl = doc.add_table(rows=1, cols=1)
     tbl.alignment = WD_TABLE_ALIGNMENT.CENTER
+    tbl.rows[0]._tr.get_or_add_trPr().append(OxmlElement("w:cantSplit"))
     c = tbl.cell(0, 0)
     set_cell_shading(c, bg_hex)
     set_cell_margins(c, top=90, bottom=90, left=150, right=140)
@@ -224,6 +230,10 @@ def fmt_num(v, dec=2):
     return f"{v:,.{dec}f}".replace(",", " ").replace(".", ",")
 
 
+def fmt_num_nbsp(v, dec=2):
+    return fmt_num(v, dec).replace(" ", "\u00a0")
+
+
 def main():
     with open(os.path.join(OUT_DIR, "analysis_results.json"), encoding="utf-8") as f:
         res = json.load(f)
@@ -246,7 +256,19 @@ def main():
         GROUP BY p.categorie ORDER BY p.categorie
     """).fetchdf()
     incoh_count = con.execute("SELECT COUNT(*) FROM fact_paiements WHERE incoherence_statut").fetchone()[0]
+    margin_q1_loss = con.execute("""
+        SELECT ROUND(SUM(CASE WHEN v.est_payee THEN (v.prix_unitaire * (1 - v.taux_remise_applique) - p.prix_achat_reference) * v.quantite ELSE 0 END), 2)
+        FROM fact_ventes v
+        JOIN dim_produit p ON v.id_produit = p.id_produit
+        WHERE p.alerte_marge_negative AND v.mois <= '2026-03'
+    """).fetchone()[0]
     con.close()
+
+    stock_df = pd.DataFrame(res["stock_by_store"])
+    stock_df["solde_net"] = pd.to_numeric(stock_df["solde_net"])
+    region_solde = stock_df.groupby("region")["solde_net"].sum()
+    est_solde = f"{int(round(region_solde.get('Est', 0))):+d}".replace("-", "−")
+    centre_ouest_solde = f"{int(round(region_solde.get('Centre', 0) + region_solde.get('Ouest', 0))):+d}"
 
     doc = Document()
     # Page setup (A4, narrow crisp margins)
@@ -499,6 +521,17 @@ def main():
     )
 
     add_h2(doc, "4.2 Classification (additive / semi-additive / non-additive) & formules DAX")
+    m6_dax = (
+        "CA_Comparable =\n"
+        "SUMX(fact_objectifs,\n"
+        "    VAR m = fact_objectifs[mois]\n"
+        "    VAR s = fact_objectifs[id_magasin]\n"
+        "    RETURN CALCULATE([CA_Net],\n"
+        "        TREATAS({m}, dim_date[mois]),\n"
+        "        TREATAS({s}, dim_magasin[id_magasin])))\n\n"
+        "Taux_Realisation =\n"
+        "DIVIDE([CA_Comparable], SUM(fact_objectifs[objectif_da]))"
+    )
     add_styled_table(
         doc,
         ["N°", "Mesure", "Type", "Formule DAX (Power BI)", "Valeur"],
@@ -508,7 +541,7 @@ def main():
             ["M3", "Quantité totale vendue", "Additive", "Qt_Totale_Vd = CALCULATE(SUM(fact_ventes[quantite]), fact_ventes[est_payee] = TRUE())", f"{int(kpi['qt_totale_vendue'])} u."],
             ["M4", "Nombre de commandes valides", "Non-additive\n(distinct)", "Nb_Cmd_Valides = CALCULATE(DISTINCTCOUNT(fact_ventes[id_commande]), fact_ventes[est_payee] = TRUE())", f"{int(kpi['nb_cmd_valides'])}"],
             ["M5", "Panier moyen", "Non-additive\n(ratio)", "Panier_Moyen = DIVIDE([CA_Net], [Nb_Cmd_Valides], 0)", fmt_num(kpi["panier_moyen_net"]) + " DA"],
-            ["M6", "Taux de réalisation objectifs", "Non-additive\n(ratio %)", "Taux_Realisation = VAR Obj = SUM(fact_objectifs[objectif_da])\nVAR CA_Comp = CALCULATE([CA_Net], TREATAS(VALUES(fact_objectifs[mois]), dim_date[mois]), KEEPFILTERS(VALUES(fact_objectifs[id_magasin])))\nRETURN DIVIDE(CA_Comp, Obj, BLANK())  -- Format: 0.00%", f"{obj['taux_realisation_pct']:.2f} %"],
+            ["M6", "Taux de réalisation objectifs", "Non-additive\n(ratio %)", m6_dax, f"{obj['taux_realisation_pct']:.2f} %"],
         ],
         col_widths=[0.7, 2.5, 1.9, 9.8, 2.7],
         font_size=7.4,
@@ -600,9 +633,15 @@ def main():
     )
 
     add_h2(doc, "7.2 Analyse temporelle")
+    monthly_map = {m["mois"]: m for m in res["olap_monthly"]}
+    jan_m, feb_m, mar_m = monthly_map["2026-01"], monthly_map["2026-02"], monthly_map["2026-03"]
+    def month_cmp(m, label):
+        taux = 100.0 * m["ca_net_comparable"] / m["objectif_da"]
+        return f"{fmt_num_nbsp(m['ca_net_comparable'])} DA / {fmt_num_nbsp(m['objectif_da'])} DA ({fmt_num_nbsp(taux)} %) en {label}"
     add_para(
         doc,
-        "• Mois le plus performant : Janvier 2026 avec 6 693 504,80 DA net (34 commandes payées, 198 unités), seul mois dépassant ses objectifs comparables (6,69 M dont 3,95 M sur les 6 magasins ciblés vs 5,88 M d'objectifs).\n"
+        f"• Mois au plus fort CA : Janvier 2026 avec {fmt_num_nbsp(jan_m['ca_net'])} DA net (34 commandes payées, 198 unités). Aucun mois n'atteint ses objectifs comparables : "
+        + month_cmp(jan_m, "janvier") + ", " + month_cmp(feb_m, "février") + " et " + month_cmp(mar_m, "mars") + ".\n"
         "• Trimestre le plus performant : T1 2026 avec 15 012 446,82 DA (83 commandes, 496 unités). T2 2026 n'est représenté que par une commande isolée d'avril (252 553,63 DA) et ne peut être comparé à un trimestre complet.\n"
         "• Tendance : dynamique en « V » marquée par une chute de −50,1 % en février (3,34 M DA, 0 vente payée à Sétif et Béjaïa), suivie d'une reprise de +48,8 % en mars (4,98 M DA). À noter que les objectifs étaient paradoxalement les plus élevés en février (10,11 M DA), amplifiant l'écart cible/réalisé.",
         size=8.8,
@@ -635,10 +674,10 @@ def main():
     add_h2(doc, "7.4 Analyse croisée : catégorie en baisse dans un magasin")
     add_para(
         doc,
-        "En combinant les filtres Dice et l'analyse mensuelle (Figure 7B), deux baisses monotones strictes sur l'ensemble du T1 2026 ressortent à Oran (M03) :\n"
-        "• Oran (M03) — Accessoires : chute continue de 336 069,07 DA (janvier) → 167 380,82 DA (février, −50,2 %) → 109 915,80 DA (mars, −34,3 %), soit −67,3 % sur la période.\n"
-        "• Oran (M03) — Bureautique : recul continu de 360 185,04 DA → 352 540,94 DA → 213 779,39 DA (−40,6 % Jan→Mar).\n"
-        "• On note également des effondrements ponctuels : Blida (M02) — Informatique tombe à 0 DA payé en mars (après 565 k en janv. et 273 k en fév.), et Sétif (M06) enregistre 0 DA payé sur février pour toutes les catégories (problème d'encaissement ou de rupture temporaire).",
+        "En combinant les filtres Dice et l'analyse mensuelle (Figure 7B), cinq paires magasin/catégorie reculent chaque mois de janvier à mars 2026 :\n"
+        "• Avec des ventes positives sur les trois mois : Oran (M03) — Accessoires (336 069,07 DA → 167 380,82 DA → 109 915,80 DA, soit −67,3 %) et Oran (M03) — Bureautique (360 185,04 DA → 352 540,94 DA → 213 779,39 DA, −40,6 %).\n"
+        "• En finissant à zéro en mars : Blida (M02) — Informatique (565 205,48 DA → 273 345,18 DA → 0 DA), Oran (M03) — Informatique (321 173,73 DA → 86 056,28 DA → 0 DA) et Annaba (M08) — Accessoires (48 903,75 DA → 45 018,95 DA → 0 DA).\n"
+        "• À noter également : Sétif (M06) enregistre 0 DA payé sur toutes les catégories en février (rupture temporaire ou problème d'encaissement).",
         size=8.8,
     )
 
@@ -668,19 +707,21 @@ def main():
     add_callout(
         doc,
         "Décision 1 — Réapprovisionnement prioritaire de la région Est et relance ciblée d'Oran",
-        "Cinq magasins affichent un solde net de stock fortement négatif : Sétif (−125 u.), Constantine (−116 u.), Béjaïa (−114 u.), Annaba (−111 u.) et Tizi Ouzou (−95 u.), dont 4 dans la région Est (solde régional −466 u. contre +271 u. dans le Centre/Ouest). Action : déclencher immédiatement un plan de rééquilibrage inter-magasins et négocier des délais courts auprès des fournisseurs existants (délai moyen actuel : " + f"{res['livraisons_summary']['delai_moyen_jours']:.1f}" + " jours), tout en menant un audit commercial/assortiment à Oran pour stopper l'érosion continue des Accessoires (−67,3 %) et Bureautique (−40,6 %).",
+        f"Cinq magasins affichent un solde net de stock fortement négatif : Sétif (−125 u.), Constantine (−116 u.), Béjaïa (−114 u.), Annaba (−111 u.) et Tizi Ouzou (−95 u.), dont 4 dans la région Est (solde régional {est_solde} u. contre {centre_ouest_solde} u. dans le Centre/Ouest). Action : déclencher immédiatement un plan de rééquilibrage inter-magasins et négocier des délais courts auprès des fournisseurs existants (délai moyen actuel : "
+        + f"{res['livraisons_summary']['delai_moyen_jours']:.1f}"
+        + " jours), tout en menant un audit commercial/assortiment à Oran pour stopper l'érosion continue des Accessoires (−67,3 %) et Bureautique (−40,6 %).",
         bg_hex=INFO_BG, border_hex=TEAL_HEX,
     )
     add_callout(
         doc,
         "Décision 2 — Audit tarifaire d'urgence et gouvernance des remises",
-        "Corriger les 24 références vendues sous leur prix d'achat (risque de perte estimé à 5,60 M DA sur le T1) et instaurer des contrôles bloquants dans l'ERP/Excel pour interdire toute remise hors [0 %, 50 %] (à l'image de la remise de 120 % saisie sur Accessoires). En parallèle, recalculer et fiabiliser les objectifs mensuels manquants/invalides (M-04, M03 et M06 en janvier) afin d'éviter un biais de pilotage des équipes.",
+        f"Corriger les 24 références vendues sous leur prix d'achat (risque de perte estimé à {fmt_num(abs(margin_q1_loss) / 1e6, 2)} M DA sur le T1 2026, soit {fmt_num(abs(margin_q1_loss))} DA) et instaurer des contrôles bloquants dans l'ERP/Excel pour interdire toute remise hors [0 %, 50 %] (à l'image de la remise de 120 % saisie sur Accessoires). En parallèle, recalculer et fiabiliser les objectifs mensuels manquants/invalides (M-04, M03 et M06 en janvier) afin d'éviter un biais de pilotage des équipes.",
         bg_hex=WARN_BG, border_hex="DC2626",
     )
     add_callout(
         doc,
         "Décision 3 — Conversion du carnet « En attente » & réconciliation financière",
-        f"88 commandes au statut « En attente » représentent un potentiel de {fmt_num(res['sensitivity']['non_annulees_total']['ca_net_non_annule'] - kpi['ca_net'])} DA net (plus de 1,3× le CA déjà encaissé !). Mettre en place une relance automatisée sous 48 h et une réconciliation quotidienne entre Paiements et Commandes pour éliminer les {incoh_count} discordances de statut (ex. commandes Annulées encaissées en SUCCESS).",
+        f"88 commandes au statut « En attente » représentent un potentiel de {fmt_num(res['sensitivity']['non_annulees_total']['ca_net_non_annule'] - kpi['ca_net'])} DA net (plus de 1,3× le CA des commandes Payée). Mettre en place une relance automatisée sous 48 h et une réconciliation quotidienne entre Paiements et Commandes pour éliminer les {incoh_count} discordances de statut (ex. commandes Annulées avec paiement SUCCESS).",
         bg_hex=INFO_BG, border_hex=NAVY_HEX,
     )
 

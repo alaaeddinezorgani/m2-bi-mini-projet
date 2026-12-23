@@ -4,7 +4,7 @@ Analyse décisionnelle d'une activité commerciale (Université M'hamed Bougara 
 
 Implémentation reproductible en **Python + DuckDB** (environnement `uv`) réalisée pour **recouper et vérifier les résultats Power BI** : audit d'anomalies, pipeline ETL en lecture seule sur les sources brutes, entrepôt en constellation, mesures M1–M6 (avec formules DAX/M équivalentes), opérations OLAP et tableau de bord interactif hors ligne.
 
-## Résultats clés (vérifiés par deux scripts indépendants)
+## Résultats clés
 
 | Périmètre | CA Brut (DA) | CA Net (DA) | Qt | Cmd | Panier moyen | Taux réal. (vs 23 648 483,81 DA) |
 |---|---:|---:|---:|---:|---:|---:|

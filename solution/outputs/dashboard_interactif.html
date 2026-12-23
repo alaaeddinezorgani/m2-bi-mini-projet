@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dashboard BI — Analyse commerciale (T1 2026)</title>
+<title>Dashboard BI — Analyse commerciale (Janvier–Avril 2026)</title>
 <style>
   :root { --navy:#1B365D; --blue:#2B6CB0; --teal:#0D9488; --amber:#D97706; --coral:#DC2626; --bg:#F1F5F9; --card:#FFFFFF; --border:#E2E8F0; --text:#1E293B; --muted:#64748B; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -3834,17 +3834,30 @@ function render() {
   // Time chart
   const gKey = granularity === "MOIS" ? "mois" : "trimestre";
   const timeAgg = {};
-  data.forEach(r => { timeAgg[r[gKey]] = (timeAgg[r[gKey]] || 0) + r.montant_net; });
+  const timeCompAgg = {};
+  data.forEach(r => {
+    timeAgg[r[gKey]] = (timeAgg[r[gKey]] || 0) + r.montant_net;
+    if (granularity === "MOIS" && objKeySet.has(r.mois + "|" + r.id_magasin)) {
+      timeCompAgg[r.mois] = (timeCompAgg[r.mois] || 0) + r.montant_net;
+    }
+  });
   const tLabels = Object.keys(timeAgg).sort();
   const objTime = {};
   if (granularity === "MOIS" && fCat === "ALL") {
     objF.forEach(o => { objTime[o.mois] = (objTime[o.mois] || 0) + o.objectif_da; });
   }
-  const tracesTime = [{ x: tLabels, y: tLabels.map(k => timeAgg[k]), name: "CA Net (DA)", type: "bar", marker: { color: "#1B365D" } }];
-  if (granularity === "MOIS" && fCat === "ALL" && objF.length > 0) {
-    tracesTime.push({ x: tLabels, y: tLabels.map(k => objTime[k] || null), name: "Objectif (DA)", type: "scatter", mode: "lines+markers", line: { color: "#D97706", width: 2.5 } });
+  const tracesTime = [];
+  if (granularity === "MOIS" && fCat === "ALL") {
+    tracesTime.push({ x: tLabels, y: tLabels.map(k => timeAgg[k]), name: "CA Net total (DA)", type: "bar", marker: { color: "#CBD5E1" } });
+    tracesTime.push({ x: tLabels, y: tLabels.map(k => timeCompAgg[k] || 0), name: "CA Net comparable (DA)", type: "bar", marker: { color: "#1B365D" } });
+    if (objF.length > 0) {
+      tracesTime.push({ x: tLabels, y: tLabels.map(k => objTime[k] || null), name: "Objectif (DA)", type: "scatter", mode: "lines+markers", line: { color: "#D97706", width: 2.5 } });
+    }
+  } else {
+    const lbl = granularity === "MOIS" ? "CA Net total — filtre catégorie (DA)" : "CA Net total (DA)";
+    tracesTime.push({ x: tLabels, y: tLabels.map(k => timeAgg[k]), name: lbl, type: "bar", marker: { color: "#1B365D" } });
   }
-  Plotly.newPlot("ch-time", tracesTime, { margin: { t: 15, r: 15, l: 55, b: 40 }, legend: { orientation: "h", y: 1.13 }, yaxis: { title: "DA" } }, { responsive: true });
+  Plotly.newPlot("ch-time", tracesTime, { barmode: "group", margin: { t: 15, r: 15, l: 55, b: 40 }, legend: { orientation: "h", y: 1.13 }, yaxis: { title: "DA" } }, { responsive: true });
 
   // Category chart
   const cats = ["Accessoires", "Bureautique", "Informatique"];
@@ -3873,13 +3886,16 @@ function render() {
   const stObj = {}, stComp = {};
   objF.forEach(o => { stObj[o.nom_magasin] = (stObj[o.nom_magasin] || 0) + o.objectif_da; });
   data.forEach(r => { if (objKeySet.has(r.mois + "|" + r.id_magasin)) stComp[r.nom_magasin] = (stComp[r.nom_magasin] || 0) + r.montant_net; });
-  const txRows = Object.keys(stObj).map(nm => [nm, fCat === "ALL" ? 100 * (stComp[nm] || 0) / stObj[nm] : 0]).sort((a, b) => a[1] - b[1]);
+  const hasTaux = fCat === "ALL";
+  const txRows = Object.keys(stObj).map(nm => [nm, hasTaux ? 100 * (stComp[nm] || 0) / stObj[nm] : null]).sort((a, b) => (a[1] ?? -1) - (b[1] ?? -1));
+  const txX = txRows.map(d => hasTaux ? d[1] : 0);
+  const txText = txRows.map(d => hasTaux ? d[1].toFixed(1) + "%" : "N/A");
   Plotly.newPlot("ch-taux", [{
-    y: txRows.map(d => d[0]), x: txRows.map(d => d[1]), type: "bar", orientation: "h",
-    marker: { color: txRows.map(d => d[1] >= 75 ? "#0D9488" : (d[1] >= 45 ? "#D97706" : "#DC2626")) },
-    text: txRows.map(d => d[1].toFixed(1) + "%"), textposition: "outside"
-  }], { margin: { t: 10, r: 50, l: 105, b: 40 }, xaxis: { title: "Taux (%)" },
-          shapes: [{ type: "line", x0: 100, x1: 100, y0: -0.5, y1: Math.max(txRows.length - 0.5, 0.5), line: { color: "#1B365D", dash: "dash", width: 1.5 } }] }, { responsive: true });
+    y: txRows.map(d => d[0]), x: txX, type: "bar", orientation: "h",
+    marker: { color: hasTaux ? txRows.map(d => d[1] >= 75 ? "#0D9488" : (d[1] >= 45 ? "#D97706" : "#DC2626")) : "#CBD5E1" },
+    text: txText, textposition: "outside", cliponaxis: false
+  }], { margin: { t: 10, r: 50, l: 105, b: 40 }, xaxis: { title: "Taux (%)", range: hasTaux ? undefined : [0, 110] },
+          shapes: hasTaux ? [{ type: "line", x0: 100, x1: 100, y0: -0.5, y1: Math.max(txRows.length - 0.5, 0.5), line: { color: "#1B365D", dash: "dash", width: 1.5 } }] : [] }, { responsive: true });
 
   // Pivot heatmap
   const magsPresent = [...new Set(data.map(r => r.nom_magasin))].sort();

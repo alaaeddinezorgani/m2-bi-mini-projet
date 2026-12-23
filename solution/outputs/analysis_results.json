@@ -268,9 +268,10 @@
       "mois": "2026-01",
       "nom_mois": "Janvier",
       "trimestre": "T1 2026",
-      "ca_net": 6693504.799999999,
+      "ca_net": 6693504.8,
+      "ca_net_comparable": 3949736.06,
       "quantite": 198.0,
-      "nb_cmd": 34,
+      "nb_cmd": 34.0,
       "objectif_da": 5875650.39,
       "nb_mag_cibles": 6
     },
@@ -278,9 +279,10 @@
       "mois": "2026-02",
       "nom_mois": "Février",
       "trimestre": "T1 2026",
-      "ca_net": 3343318.8899999983,
+      "ca_net": 3343318.89,
+      "ca_net_comparable": 3343318.89,
       "quantite": 131.0,
-      "nb_cmd": 22,
+      "nb_cmd": 22.0,
       "objectif_da": 10105896.7,
       "nb_mag_cibles": 8
     },
@@ -288,9 +290,10 @@
       "mois": "2026-03",
       "nom_mois": "Mars",
       "trimestre": "T1 2026",
-      "ca_net": 4975623.130000001,
+      "ca_net": 4975623.13,
+      "ca_net_comparable": 4975623.13,
       "quantite": 167.0,
-      "nb_cmd": 27,
+      "nb_cmd": 27.0,
       "objectif_da": 7666936.72,
       "nb_mag_cibles": 8
     },
@@ -299,10 +302,11 @@
       "nom_mois": "Avril",
       "trimestre": "T2 2026",
       "ca_net": 252553.63,
+      "ca_net_comparable": 0.0,
       "quantite": 7.0,
-      "nb_cmd": 1,
+      "nb_cmd": 1.0,
       "objectif_da": null,
-      "nb_mag_cibles": null
+      "nb_mag_cibles": 0
     }
   ],
   "olap_quarterly": [
@@ -716,6 +720,7 @@
   "stock_by_store": [
     {
       "nom_magasin": "Setif",
+      "region": "Est",
       "entrees": 103.0,
       "sorties": 228.0,
       "solde_net": -125.0,
@@ -723,6 +728,7 @@
     },
     {
       "nom_magasin": "Constantine",
+      "region": "Est",
       "entrees": 213.0,
       "sorties": 329.0,
       "solde_net": -116.0,
@@ -730,6 +736,7 @@
     },
     {
       "nom_magasin": "Bejaia",
+      "region": "Est",
       "entrees": 196.0,
       "sorties": 310.0,
       "solde_net": -114.0,
@@ -737,6 +744,7 @@
     },
     {
       "nom_magasin": "Annaba",
+      "region": "Est",
       "entrees": 124.0,
       "sorties": 235.0,
       "solde_net": -111.0,
@@ -744,6 +752,7 @@
     },
     {
       "nom_magasin": "Tizi Ouzou",
+      "region": "Centre",
       "entrees": 159.0,
       "sorties": 254.0,
       "solde_net": -95.0,
@@ -751,6 +760,7 @@
     },
     {
       "nom_magasin": "Oran",
+      "region": "Ouest",
       "entrees": 203.0,
       "sorties": 139.0,
       "solde_net": 64.0,
@@ -758,6 +768,7 @@
     },
     {
       "nom_magasin": "Blida",
+      "region": "Centre",
       "entrees": 181.0,
       "sorties": 112.0,
       "solde_net": 69.0,
@@ -765,6 +776,7 @@
     },
     {
       "nom_magasin": "Alger Centre",
+      "region": "Centre",
       "entrees": 230.0,
       "sorties": 92.0,
       "solde_net": 138.0,
@@ -840,22 +852,22 @@
   },
   "margin_alert": [
     {
-      "categorie": "Informatique",
-      "nb_produits_perte": 87,
-      "ca_net_produits_perte": 1333094.27,
-      "marge_reelle_estimee": -2360407.13
-    },
-    {
       "categorie": "Accessoires",
-      "nb_produits_perte": 61,
+      "nb_produits_perte": 6,
       "ca_net_produits_perte": 1163698.59,
       "marge_reelle_estimee": -1740608.94
     },
     {
       "categorie": "Bureautique",
-      "nb_produits_perte": 66,
+      "nb_produits_perte": 8,
       "ca_net_produits_perte": 766645.43,
       "marge_reelle_estimee": -1495697.64
+    },
+    {
+      "categorie": "Informatique",
+      "nb_produits_perte": 10,
+      "ca_net_produits_perte": 1333094.27,
+      "marge_reelle_estimee": -2360407.13
     }
   ]
 }

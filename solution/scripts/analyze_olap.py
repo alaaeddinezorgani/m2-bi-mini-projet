@@ -10,11 +10,12 @@ Saves structured JSON to solution/outputs/analysis_results.json.
 
 import json
 import os
+from pathlib import Path
 
 import duckdb
 import pandas as pd
 
-SOL_DIR = "/home/alaaeddine/ws/m2/bi/projet/solution"
+SOL_DIR = str(Path(__file__).resolve().parents[1])
 DB_PATH = os.path.join(SOL_DIR, "data", "warehouse.duckdb")
 OUT_DIR = os.path.join(SOL_DIR, "outputs")
 
@@ -216,21 +217,33 @@ def main():
     """).fetchdf()
 
     # Also add target per month (for visual comparison!)
+    # Comparable CA net is restricted to (mois, id_magasin) pairs carrying a valid objective.
     monthly_with_obj = con.execute("""
         WITH v AS (
-            SELECT d.mois, d.nom_mois, d.trimestre,
+            SELECT d.mois, d.nom_mois, d.trimestre, v.id_magasin,
                 SUM(CASE WHEN v.est_payee THEN v.montant_net ELSE 0 END) AS ca_net,
                 SUM(CASE WHEN v.est_payee THEN v.quantite ELSE 0 END) AS quantite,
                 COUNT(DISTINCT CASE WHEN v.est_payee THEN v.id_commande END) AS nb_cmd
             FROM fact_ventes v JOIN dim_date d ON v.date_key = d.date_key
-            GROUP BY d.mois, d.nom_mois, d.trimestre
+            GROUP BY d.mois, d.nom_mois, d.trimestre, v.id_magasin
         ),
         o AS (
-            SELECT mois, SUM(objectif_da) AS objectif_da, COUNT(*) AS nb_mag_cibles
-            FROM fact_objectifs GROUP BY mois
+            SELECT mois, id_magasin, SUM(objectif_da) AS objectif_da
+            FROM fact_objectifs GROUP BY mois, id_magasin
         )
-        SELECT v.*, ROUND(o.objectif_da, 2) AS objectif_da, o.nb_mag_cibles
-        FROM v LEFT JOIN o ON v.mois = o.mois
+        SELECT
+            v.mois,
+            v.nom_mois,
+            v.trimestre,
+            ROUND(SUM(v.ca_net), 2) AS ca_net,
+            ROUND(SUM(CASE WHEN o.id_magasin IS NOT NULL THEN v.ca_net ELSE 0 END), 2) AS ca_net_comparable,
+            SUM(v.quantite) AS quantite,
+            SUM(v.nb_cmd) AS nb_cmd,
+            ROUND(SUM(o.objectif_da), 2) AS objectif_da,
+            COUNT(o.id_magasin) AS nb_mag_cibles
+        FROM v
+        LEFT JOIN o ON v.mois = o.mois AND v.id_magasin = o.id_magasin
+        GROUP BY v.mois, v.nom_mois, v.trimestre
         ORDER BY v.mois
     """).fetchdf()
 
@@ -320,13 +333,14 @@ def main():
     stock_summary = con.execute("""
         SELECT
             m.nom_magasin,
+            m.region,
             SUM(CASE WHEN s.type_mouvement = 'ENTREE' THEN s.quantite ELSE 0 END) AS entrees,
             SUM(CASE WHEN s.type_mouvement = 'SORTIE' THEN s.quantite ELSE 0 END) AS sorties,
             SUM(s.quantite_signee) AS solde_net,
             COUNT(*) AS nb_mouvements
         FROM fact_mouvements_stock s
         JOIN dim_magasin m ON s.id_magasin = m.id_magasin
-        GROUP BY m.nom_magasin
+        GROUP BY m.nom_magasin, m.region
         ORDER BY solde_net ASC
     """).fetchdf()
 
@@ -369,13 +383,14 @@ def main():
     margin_alert = con.execute("""
         SELECT
             p.categorie,
-            COUNT(*) AS nb_produits_perte,
+            COUNT(DISTINCT p.id_produit) AS nb_produits_perte,
             ROUND(SUM(CASE WHEN v.est_payee THEN v.montant_net ELSE 0 END), 2) AS ca_net_produits_perte,
             ROUND(SUM(CASE WHEN v.est_payee THEN (v.prix_unitaire * (1 - v.taux_remise_applique) - p.prix_achat_reference) * v.quantite ELSE 0 END), 2) AS marge_reelle_estimee
         FROM fact_ventes v
         JOIN dim_produit p ON v.id_produit = p.id_produit
         WHERE p.alerte_marge_negative
         GROUP BY p.categorie
+        ORDER BY p.categorie
     """).fetchdf()
 
     results = {

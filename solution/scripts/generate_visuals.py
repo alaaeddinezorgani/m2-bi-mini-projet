@@ -6,6 +6,7 @@ live slicers (Mois, Magasin, Région, Catégorie, Statut) — zero server requir
 
 import json
 import os
+from pathlib import Path
 
 import duckdb
 import matplotlib
@@ -16,7 +17,7 @@ import numpy as np
 import pandas as pd
 import seaborn as sns
 
-SOL_DIR = "/home/alaaeddine/ws/m2/bi/projet/solution"
+SOL_DIR = str(Path(__file__).resolve().parents[1])
 DB_PATH = os.path.join(SOL_DIR, "data", "warehouse.duckdb")
 OUT_DIR = os.path.join(SOL_DIR, "outputs")
 os.makedirs(OUT_DIR, exist_ok=True)
@@ -166,10 +167,9 @@ def make_schema_diagram():
                                         facecolor="#FEF3C7", edgecolor=AMBER, linewidth=1.0, zorder=1))
     ax.text(8.0, 0.45,
             "Faits satellites intégrés (constellation étendue) :\n"
-            "FACT_PAIEMENTS (217) [date, id_cmd]   •   FACT_MOUVEMENTS_STOCK (247) [date, prod, mag]   •   "
-            "FACT_LIVRAISONS (103) [date, prod, fourn.]   •   FACT_INTERACTIONS_WEB (399) [date, client, prod]   •   "
-            "FACT_LOGS (347) [date, id_cmd]",
-            ha="center", va="center", fontsize=7.9, color="#78350F", fontweight="bold", zorder=2, linespacing=1.45)
+            "FACT_PAIEMENTS (217) [date, id_cmd]  •  FACT_MOUVEMENTS_STOCK (247) [date, prod, mag]  •  FACT_LIVRAISONS (103) [date, prod, fourn.]\n"
+            "FACT_INTERACTIONS_WEB (399) [date, client, prod]  •  FACT_LOGS (347) [date, id_cmd]",
+            ha="center", va="center", fontsize=7.4, color="#78350F", fontweight="bold", zorder=2, linespacing=1.45)
 
     # Relationships (1:N from Dim -> Fact)
     connect_boxes(ax, (6.2, 7.9), (4.8, 7.6), "1 : N", color=TEAL, lpos=0.5)
@@ -212,7 +212,7 @@ def make_dashboard_overview(res):
     gs = fig.add_gridspec(3, 12, height_ratios=[0.95, 2.3, 2.3], hspace=0.45, wspace=0.75)
 
     # Title banner
-    fig.text(0.03, 0.96, "TABLEAU DE BORD DÉCISIONNEL — PERFORMANCE COMMERCIALE (T1 2026)",
+    fig.text(0.03, 0.96, "TABLEAU DE BORD DÉCISIONNEL — PERFORMANCE COMMERCIALE (Janvier–Avril 2026)",
              fontsize=16, fontweight="bold", color=NAVY)
     fig.text(0.03, 0.932, "Périmètre KPI principal : Commandes confirmées (statut = 'Payée')  •  Remise Accessoires 120% neutralisée à 0%  •  Objectifs comparés sur 22 paires (mois, magasin)",
              fontsize=9.3, color=SLATE)
@@ -242,30 +242,39 @@ def make_dashboard_overview(res):
         ax.text(0.5, 0.43, val, ha="center", va="center", fontsize=17.5, fontweight="bold", color=col)
         ax.text(0.5, 0.18, sub, ha="center", va="center", fontsize=7.8, color="#64748B")
 
-    # Chart 1: Monthly CA vs Target
+    # Chart 1: Monthly CA total / comparable vs Target
     ax1 = fig.add_axes([0.055, 0.44, 0.44, 0.285])
     x = np.arange(len(monthly))
-    w = 0.36
-    b1 = ax1.bar(x - w / 2, monthly["ca_net"] / 1e6, w, color=NAVY, label="CA Net Payé (M DA)")
+    w = 0.26
+    total_vals = monthly["ca_net"] / 1e6
+    comp_vals = monthly["ca_net_comparable"].where(monthly["nb_mag_cibles"] > 0) / 1e6
     obj_vals = monthly["objectif_da"].fillna(0) / 1e6
-    b2 = ax1.bar(x + w / 2, obj_vals, w, color="#93C5FD", label="Objectif (M DA)")
+    b0 = ax1.bar(x - w, total_vals, w, color="#CBD5E1", label="CA Net total (M DA)")
+    b1 = ax1.bar(x, comp_vals, w, color=NAVY, label="CA Net comparable (M DA)")
+    b2 = ax1.bar(x + w, obj_vals, w, color="#93C5FD", label="Objectif (M DA)")
     ax1.set_xticks(x)
-    ax1.set_xticklabels([f"{r['nom_mois']}\n({r['mois']})" for _, r in monthly.iterrows()], fontsize=8.8)
+    ax1.set_xticklabels([f"{r['nom_mois']}\n({r['mois']})" for _, r in monthly.iterrows()], fontsize=8.5)
     ax1.set_ylabel("Millions DA", fontsize=9, color=NAVY)
-    ax1.set_title("Évolution mensuelle : CA Net vs Objectifs", fontsize=11, fontweight="bold", color=NAVY, pad=10)
+    ax1.set_title("Évolution mensuelle : CA comparable vs Objectifs (et CA total)", fontsize=10.2, fontweight="bold", color=NAVY, pad=10)
     ax1.grid(axis="y", linestyle="--", alpha=0.45)
     ax1.set_axisbelow(True)
-    ax1.legend(fontsize=8.2, frameon=True)
+    ax1.legend(fontsize=7.2, frameon=True, loc="upper left")
+    for bar in b0:
+        h = bar.get_height()
+        if np.isfinite(h):
+            ax1.text(bar.get_x() + bar.get_width() / 2, h + 0.14, f"{h:.2f}", ha="center", va="bottom", fontsize=6.8, color=SLATE)
     for bar in b1:
         h = bar.get_height()
-        ax1.text(bar.get_x() + bar.get_width() / 2, h + 0.16, f"{h:.2f}", ha="center", va="bottom", fontsize=7.8, fontweight="bold", color=NAVY)
+        if np.isfinite(h):
+            ax1.text(bar.get_x() + bar.get_width() / 2, h + 0.14, f"{h:.2f}", ha="center", va="bottom", fontsize=7.2, fontweight="bold", color=NAVY)
     for i, bar in enumerate(b2):
         h = bar.get_height()
         if h > 0:
-            ax1.text(bar.get_x() + bar.get_width() / 2, h + 0.16, f"{h:.2f}", ha="center", va="bottom", fontsize=7.5, color=BLUE)
+            ax1.text(bar.get_x() + bar.get_width() / 2, h + 0.14, f"{h:.2f}", ha="center", va="bottom", fontsize=7.2, color=BLUE)
         else:
-            ax1.text(bar.get_x() + bar.get_width() / 2, 0.16, "N/D", ha="center", va="bottom", fontsize=7.0, color=SLATE)
-    ax1.set_ylim(0, max(monthly["ca_net"].max(), obj_vals.max() * 1e6) / 1e6 * 1.18)
+            ax1.text(bar.get_x() + bar.get_width() / 2, 0.14, "N/D", ha="center", va="bottom", fontsize=7.0, color=SLATE)
+    max_val = np.nanmax([total_vals.max(), obj_vals.max(), comp_vals.max()])
+    ax1.set_ylim(0, max_val * 1.42)
 
     # Chart 2: Category CA brut vs net vs Quantity
     ax2 = fig.add_axes([0.56, 0.44, 0.41, 0.285])
@@ -363,7 +372,8 @@ def make_olap_screenshots(res):
     ax.axhline(m_t1["ca_net"].mean() / 1e6, color=AMBER, ls="--", lw=1.4, label=f"Moyenne mensuelle T1 ({m_t1['ca_net'].mean()/1e6:.2f} M DA)")
     for i, (_, r) in enumerate(m_t1.iterrows()):
         delta = "" if i == 0 else f"\n({(r['ca_net']-m_t1.iloc[i-1]['ca_net'])/m_t1.iloc[i-1]['ca_net']*100:+.1f}% vs m-1)"
-        ax.text(i, r["ca_net"] / 1e6 + 0.18, f"{r['ca_net']/1e6:.2f} M DA{delta}", ha="center", va="bottom", fontsize=9.0, fontweight="bold", color=NAVY)
+        ax.text(i, r["ca_net"] / 1e6 + 0.18, f"{r['ca_net']/1e6:.2f} M DA{delta}", ha="center", va="bottom", fontsize=9.0, fontweight="bold", color=NAVY,
+                bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.85), zorder=5)
     ax.set_ylabel("CA Net (Millions DA)")
     ax.set_ylim(0, m_t1["ca_net"].max() / 1e6 * 1.25)
     ax.grid(axis="y", ls="--", alpha=0.4); ax.set_axisbelow(True)
@@ -430,7 +440,14 @@ def make_olap_screenshots(res):
     for col, color in [("Accessoires", CORAL), ("Bureautique", AMBER), ("Informatique", BLUE)]:
         if col in piv_oran.columns:
             for xi, v in enumerate(piv_oran[col].values):
-                ax2.text(xi, v + 12, f"{v:.0f} k", ha="center", fontsize=7.8, color=color, fontweight="bold")
+                if col == "Accessoires" and "Bureautique" in piv_oran.columns and abs(v - piv_oran["Bureautique"].iloc[xi]) < 40:
+                    ax2.text(xi - 0.10, v, f"{v:.0f} k", ha="right", va="center", fontsize=7.8, color=color, fontweight="bold")
+                    continue
+                if col == "Informatique" and v > 20:
+                    yoff, va = -16, "top"
+                else:
+                    yoff, va = 12, "bottom"
+                ax2.text(xi, v + yoff, f"{v:.0f} k", ha="center", va=va, fontsize=7.8, color=color, fontweight="bold")
     ax2.set_ylim(0, piv_oran.values.max() * 1.2)
     ax2.legend(title="Catégorie", fontsize=8.3)
     fig.text(0.5, 0.02, "À Oran (M03), Accessoires chute de −67,3% (336k → 167k → 110k DA) et Bureautique de −40,6% sur tout le T1 2026.", ha="center", fontsize=8.8, color=SLATE)
@@ -544,7 +561,7 @@ def make_interactive_html():
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dashboard BI — Analyse commerciale (T1 2026)</title>
+<title>Dashboard BI — Analyse commerciale (Janvier–Avril 2026)</title>
 <style>
   :root {{ --navy:#1B365D; --blue:#2B6CB0; --teal:#0D9488; --amber:#D97706; --coral:#DC2626; --bg:#F1F5F9; --card:#FFFFFF; --border:#E2E8F0; --text:#1E293B; --muted:#64748B; }}
   * {{ box-sizing: border-box; margin: 0; padding: 0; }}
@@ -756,17 +773,30 @@ function render() {{
   // Time chart
   const gKey = granularity === "MOIS" ? "mois" : "trimestre";
   const timeAgg = {{}};
-  data.forEach(r => {{ timeAgg[r[gKey]] = (timeAgg[r[gKey]] || 0) + r.montant_net; }});
+  const timeCompAgg = {{}};
+  data.forEach(r => {{
+    timeAgg[r[gKey]] = (timeAgg[r[gKey]] || 0) + r.montant_net;
+    if (granularity === "MOIS" && objKeySet.has(r.mois + "|" + r.id_magasin)) {{
+      timeCompAgg[r.mois] = (timeCompAgg[r.mois] || 0) + r.montant_net;
+    }}
+  }});
   const tLabels = Object.keys(timeAgg).sort();
   const objTime = {{}};
   if (granularity === "MOIS" && fCat === "ALL") {{
     objF.forEach(o => {{ objTime[o.mois] = (objTime[o.mois] || 0) + o.objectif_da; }});
   }}
-  const tracesTime = [{{ x: tLabels, y: tLabels.map(k => timeAgg[k]), name: "CA Net (DA)", type: "bar", marker: {{ color: "#1B365D" }} }}];
-  if (granularity === "MOIS" && fCat === "ALL" && objF.length > 0) {{
-    tracesTime.push({{ x: tLabels, y: tLabels.map(k => objTime[k] || null), name: "Objectif (DA)", type: "scatter", mode: "lines+markers", line: {{ color: "#D97706", width: 2.5 }} }});
+  const tracesTime = [];
+  if (granularity === "MOIS" && fCat === "ALL") {{
+    tracesTime.push({{ x: tLabels, y: tLabels.map(k => timeAgg[k]), name: "CA Net total (DA)", type: "bar", marker: {{ color: "#CBD5E1" }} }});
+    tracesTime.push({{ x: tLabels, y: tLabels.map(k => timeCompAgg[k] || 0), name: "CA Net comparable (DA)", type: "bar", marker: {{ color: "#1B365D" }} }});
+    if (objF.length > 0) {{
+      tracesTime.push({{ x: tLabels, y: tLabels.map(k => objTime[k] || null), name: "Objectif (DA)", type: "scatter", mode: "lines+markers", line: {{ color: "#D97706", width: 2.5 }} }});
+    }}
+  }} else {{
+    const lbl = granularity === "MOIS" ? "CA Net total — filtre catégorie (DA)" : "CA Net total (DA)";
+    tracesTime.push({{ x: tLabels, y: tLabels.map(k => timeAgg[k]), name: lbl, type: "bar", marker: {{ color: "#1B365D" }} }});
   }}
-  Plotly.newPlot("ch-time", tracesTime, {{ margin: {{ t: 15, r: 15, l: 55, b: 40 }}, legend: {{ orientation: "h", y: 1.13 }}, yaxis: {{ title: "DA" }} }}, {{ responsive: true }});
+  Plotly.newPlot("ch-time", tracesTime, {{ barmode: "group", margin: {{ t: 15, r: 15, l: 55, b: 40 }}, legend: {{ orientation: "h", y: 1.13 }}, yaxis: {{ title: "DA" }} }}, {{ responsive: true }});
 
   // Category chart
   const cats = ["Accessoires", "Bureautique", "Informatique"];
@@ -795,13 +825,16 @@ function render() {{
   const stObj = {{}}, stComp = {{}};
   objF.forEach(o => {{ stObj[o.nom_magasin] = (stObj[o.nom_magasin] || 0) + o.objectif_da; }});
   data.forEach(r => {{ if (objKeySet.has(r.mois + "|" + r.id_magasin)) stComp[r.nom_magasin] = (stComp[r.nom_magasin] || 0) + r.montant_net; }});
-  const txRows = Object.keys(stObj).map(nm => [nm, fCat === "ALL" ? 100 * (stComp[nm] || 0) / stObj[nm] : 0]).sort((a, b) => a[1] - b[1]);
+  const hasTaux = fCat === "ALL";
+  const txRows = Object.keys(stObj).map(nm => [nm, hasTaux ? 100 * (stComp[nm] || 0) / stObj[nm] : null]).sort((a, b) => (a[1] ?? -1) - (b[1] ?? -1));
+  const txX = txRows.map(d => hasTaux ? d[1] : 0);
+  const txText = txRows.map(d => hasTaux ? d[1].toFixed(1) + "%" : "N/A");
   Plotly.newPlot("ch-taux", [{{
-    y: txRows.map(d => d[0]), x: txRows.map(d => d[1]), type: "bar", orientation: "h",
-    marker: {{ color: txRows.map(d => d[1] >= 75 ? "#0D9488" : (d[1] >= 45 ? "#D97706" : "#DC2626")) }},
-    text: txRows.map(d => d[1].toFixed(1) + "%"), textposition: "outside"
-  }}], {{ margin: {{ t: 10, r: 50, l: 105, b: 40 }}, xaxis: {{ title: "Taux (%)" }},
-          shapes: [{{ type: "line", x0: 100, x1: 100, y0: -0.5, y1: Math.max(txRows.length - 0.5, 0.5), line: {{ color: "#1B365D", dash: "dash", width: 1.5 }} }}] }}, {{ responsive: true }});
+    y: txRows.map(d => d[0]), x: txX, type: "bar", orientation: "h",
+    marker: {{ color: hasTaux ? txRows.map(d => d[1] >= 75 ? "#0D9488" : (d[1] >= 45 ? "#D97706" : "#DC2626")) : "#CBD5E1" }},
+    text: txText, textposition: "outside", cliponaxis: false
+  }}], {{ margin: {{ t: 10, r: 50, l: 105, b: 40 }}, xaxis: {{ title: "Taux (%)", range: hasTaux ? undefined : [0, 110] }},
+          shapes: hasTaux ? [{{ type: "line", x0: 100, x1: 100, y0: -0.5, y1: Math.max(txRows.length - 0.5, 0.5), line: {{ color: "#1B365D", dash: "dash", width: 1.5 }} }}] : [] }}, {{ responsive: true }});
 
   // Pivot heatmap
   const magsPresent = [...new Set(data.map(r => r.nom_magasin))].sort();

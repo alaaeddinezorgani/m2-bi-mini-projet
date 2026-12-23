@@ -14,6 +14,7 @@ import csv
 import json
 import os
 import re
+from pathlib import Path
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta
 
@@ -21,8 +22,8 @@ import duckdb
 import openpyxl
 import pandas as pd
 
-RAW_DIR = "/home/alaaeddine/ws/m2/bi/projet/Mini Projet_M2-IA-BI/Sources de Données"
-SOL_DIR = "/home/alaaeddine/ws/m2/bi/projet/solution"
+SOL_DIR = str(Path(__file__).resolve().parents[1])
+RAW_DIR = str(Path(__file__).resolve().parents[2] / "Mini Projet_M2-IA-BI" / "Sources de Données")
 DATA_DIR = os.path.join(SOL_DIR, "data")
 CLEAN_DIR = os.path.join(DATA_DIR, "cleaned")
 OUT_DIR = os.path.join(SOL_DIR, "outputs")
@@ -910,7 +911,7 @@ def main():
             {"Source": "Produits", "Format": "CSV (UTF-8 BOM)", "Nb lignes initial": len(df_prod_raw), "Champs contrôlés": "id_produit, categorie, prix_vente_reference, prix_achat_reference", "Remarque (les anomalies)": "UTF-8 BOM. 24 produits avec prix_vente < prix_achat (marge négative à vérifier)."},
             {"Source": "Magasins", "Format": "CSV (UTF-8 BOM)", "Nb lignes initial": len(df_mag_raw), "Champs contrôlés": "id_magasin, nom_magasin, region", "Remarque (les anomalies)": "UTF-8 BOM. Aucune anomalie structurelle ou métier (8 magasins, 3 régions)."},
             {"Source": "Mouvements_Stock", "Format": "CSV (UTF-8 BOM)", "Nb lignes initial": len(df_stk_raw), "Champs contrôlés": "id_mouvement, id_produit, id_magasin, date_mouvement, type_mouvement, quantite", "Remarque (les anomalies)": "UTF-8 BOM. 1 doublon (STK0026), 1 produit orphelin (STK0009→P999), 1 type 'sortie ' (STK0016), 1 date impossible (STK0021: 31/02/2026), 1 q=-5 (STK0003)."},
-            {"Source": "Paiements", "Format": "JSON", "Nb lignes initial": len(df_pay_raw), "Champs contrôlés": "id_paiement, id_commande, date_paiement, montant, mode, statut", "Remarque (les anomalies)": "1 doublon (PAY_DUP), 1 double paiement aberrant (PAY_EXTRA 999 999 DA), 1 CMD orpheline (PAY0008→CMD9999), 1 montant négatif (PAY0006), 1 date antérieure (PAY0003), 1 'success ' (PAY0010), 45 statuts discordants & paiements partiels."},
+            {"Source": "Paiements", "Format": "JSON", "Nb lignes initial": len(df_pay_raw), "Champs contrôlés": "id_paiement, id_commande, date_paiement, montant, mode, statut", "Remarque (les anomalies)": f"1 doublon (PAY_DUP), 1 double paiement aberrant (PAY_EXTRA 999 999 DA), 1 CMD orpheline (PAY0008→CMD9999), 1 montant négatif (PAY0006), 1 date antérieure (PAY0003), 1 'success ' (PAY0010), {n_incoh} statuts discordants & paiements partiels."},
             {"Source": "Interactions_Web", "Format": "JSON", "Nb lignes initial": len(df_web_raw), "Champs contrôlés": "event_id, client_id, event_time, event_type, product_id, campaign", "Remarque (les anomalies)": "1 client orphelin (EV00004→C9999), 1 date invalide (EV00009: 'date_inconnue'), 1 casse 'ADD TO CART' (EV00013), 99 campagnes NULL."},
             {"Source": "Objectifs_Commerciaux", "Format": "Excel (.xlsx, 3 feuilles)", "Nb lignes initial": f"{len(df_obj_raw)} obj / {len(df_rem_raw)} rem / {len(df_com_raw)} com", "Champs contrôlés": "mois, id_magasin, objectif_DA, taux_remise, id_commercial", "Remarque (les anomalies)": "Objectifs : doublon (2026-01, M01), NULL (2026-01, M03), code invalide 'M-04' (M06 absent). Remises : Accessoires=120% (>100%). Commerciaux : doublon COM02, M99 orphelin (COM04)."},
             {"Source": "Fournisseurs", "Format": "XML", "Nb lignes initial": len(df_fourn_raw), "Champs contrôlés": "id, nom, ville", "Remarque (les anomalies)": "Aucune anomalie (15 fournisseurs uniques). Complété par Livraisons.xml (105 lignes : P999 sur LIV009_04, q=-35 sur LIV002_07)."},
@@ -924,7 +925,7 @@ def main():
             {"Source 1": "Details_Commandes (MySQL)", "Source 2": "Produits (CSV)", "Clé de rapprochement": "id_produit", "Difficulté": "L00019 référence P999 inexistant dans Produits.csv.", "Solution": "Left Join → ligne isolée dans quarantine_details_orphelins (exclue de fact_ventes)."},
             {"Source 1": "Details_Commandes (MySQL)", "Source 2": "Remises (Excel)", "Clé de rapprochement": "categorie (via Produits)", "Difficulté": "Accessoires possède un taux de remise de 1,2 (120%) qui rendrait le CA net négatif.", "Solution": "Règle métier : neutralisation de tout taux hors [0, 1] à 0% avec indicateur remise_valide = False."},
             {"Source 1": "fact_ventes", "Source 2": "fact_objectifs (Excel)", "Clé de rapprochement": "mois + id_magasin (via dimensions partagées)", "Difficulté": "M-04 invalide et M03 NULL en 2026-01, M06 absent en 2026-01, et CMD0030 datée 2026-04-15 (hors T1).", "Solution": "Aucune jointure directe entre faits ; comparaison via Dim_Date (mois) et Dim_Magasin sur l'intersection des 22 paires (mois, magasin) dotées d'un objectif valide."},
-            {"Source 1": "Paiements (JSON)", "Source 2": "Commandes (MySQL)", "Clé de rapprochement": "id_commande", "Difficulté": "PAY0008→CMD9999, PAY0003 antérieur à CMD0003, PAY_EXTRA (999 999 DA), 45 discordances de statut et paiements partiels (50%–100%).", "Solution": "5 paiements invalides en quarantaine ; discordances statut marquées incoherence_statut = True et écarts de montant calculés (ecart_paiement_da)."},
+            {"Source 1": "Paiements (JSON)", "Source 2": "Commandes (MySQL)", "Clé de rapprochement": "id_commande", "Difficulté": f"PAY0008→CMD9999, PAY0003 antérieur à CMD0003, PAY_EXTRA (999 999 DA), {n_incoh} discordances de statut et paiements partiels (50%–100%).", "Solution": "5 paiements invalides en quarantaine ; discordances statut marquées incoherence_statut = True et écarts de montant calculés (ecart_paiement_da)."},
             {"Source 1": "Mouvements_Stock (CSV)", "Source 2": "Produits & Magasins (CSV)", "Clé de rapprochement": "id_produit, id_magasin", "Difficulté": "STK0009 référence P999 inexistant.", "Solution": "Left Join → isolé dans quarantine_stock."},
             {"Source 1": "Livraisons (XML)", "Source 2": "Fournisseurs (XML) & Produits (CSV)", "Clé de rapprochement": "id_fournisseur, id_produit", "Difficulté": "LIV009_04 référence P999 inexistant.", "Solution": "Left Join → isolé dans quarantine_livraisons."},
             {"Source 1": "Interactions_Web (JSON)", "Source 2": "Clients (MySQL) & Produits (CSV)", "Clé de rapprochement": "client_id, product_id", "Difficulté": "EV00004 référence C9999 inexistant.", "Solution": "Left Join → isolé dans quarantine_web."},

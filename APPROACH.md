@@ -5,7 +5,7 @@ This document explains every step taken to solve the M2 IA Business Intelligence
 ---
 
 ## Step 1 — Archive Extraction & Context Ingestion
-1. Listed `/home/alaaeddine/ws/m2/bi/projet` and found `Mini Projet_M2-IA-BI.rar` (RAR v5, 526,944 bytes).
+1. Listed the project root and found `Mini Projet_M2-IA-BI.rar` (RAR v5, 526,944 bytes).
 2. Extracted the archive into `Mini Projet_M2-IA-BI/` (initially tested via `libarchive.so.13`, then verified with `unrar t` and re-extracted cleanly with `unrar x -o+`). All 13 files passed CRC integrity checks.
 3. Read `Enonce_MiniProjet_BI.pdf` (5 pages) and `LISEZ_MOI.txt` to extract all requirements (Parties 1–8, required deliverables, constellation schema rules, M1–M6 definitions, OLAP operations, and the strict rule **never to modify raw source files**).
 4. Inspected the structure of `Enonce_MiniProjet_BI_Réponse_Etudiants.docx` (confirmed it mirrors the PDF template).
@@ -32,7 +32,7 @@ Wrote and ran `solution/scripts/profile_raw.py` (strictly read-only) plus target
 - **`Produits.csv` (60 rows):** 24 products have `prix_vente_reference < prix_achat_reference` (flagged as negative margin alerts without altering source prices).
 - **`Magasins.csv` (8 rows):** clean aside from UTF-8 BOM.
 - **`Mouvements_Stock.csv` (251 rows):** duplicate `STK0026`, orphan `P999` (`STK0009`), `'sortie '` (`STK0016`), impossible date `31/02/2026` (`STK0021`), negative qty `-5` (`STK0003`).
-- **`Paiements.json` (222 rows):** duplicate `PAY_DUP` (= `PAY0011`), aberrant extra payment `PAY_EXTRA` (`999,999 DA`, `SUCCESS` on cancelled `CMD0001`), orphan `CMD9999` (`PAY0008`), negative amount `-1,500` (`PAY0006`), payment date before order date (`PAY0003`: `2025-12-20 < 2026-02-23`), `'success '` (`PAY0010`), 45 order/payment status contradictions, and partial payments ranging 50%–100% of gross order totals (mean 74.6%).
+- **`Paiements.json` (222 rows):** duplicate `PAY_DUP` (= `PAY0011`), aberrant extra payment `PAY_EXTRA` (`999,999 DA`, `SUCCESS` on cancelled `CMD0001`), orphan `CMD9999` (`PAY0008`), negative amount `-1,500` (`PAY0006`), payment date before order date (`PAY0003`: `2025-12-20 < 2026-02-23`), `'success '` (`PAY0010`), 44 order/payment status contradictions, and partial payments ranging 50%–100% of gross order totals (mean 74.6%).
 - **`Interactions_Web.json` (401 rows):** orphan `C9999` (`EV00004`), unparseable `event_time = "date_inconnue"` (`EV00009`), `'ADD TO CART'` (`EV00013`), 99 `null` campaigns.
 - **`Objectifs_Commerciaux.xlsx` (3 sheets):**
   - `Objectifs_Mensuels` (25 rows): duplicate `(2026-01, M01)`, `NULL` target on `(2026-01, M03)`, invalid store code `M-04` on `2026-01` (with `M06` missing for `2026-01`).

@@ -6,8 +6,9 @@ import xml.etree.ElementTree as ET
 import zipfile
 from collections import Counter
 from datetime import datetime
+from pathlib import Path
 
-RAW_DIR = "/home/alaaeddine/ws/m2/bi/projet/Mini Projet_M2-IA-BI/Sources de Données"
+RAW_DIR = str(Path(__file__).resolve().parents[2] / "Mini Projet_M2-IA-BI" / "Sources de Données")
 
 
 def parse_sql_inserts(sql_text):
